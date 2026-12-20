@@ -32,7 +32,6 @@ in {
     antigravity-cli
     claude-code
     coderabbit-cli
-    codex
     opencode
     opencode2
     ;
