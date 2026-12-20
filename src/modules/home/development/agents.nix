@@ -18,7 +18,6 @@ extraLib.modules.mkModule args {
       oc2 = "${lib.getExe pkgs.opencode2}";
       ag = "${lib.getExe pkgs.antigravity-cli}";
       cc = "${lib.getExe pkgs.claude-code}";
-      cdx = "${lib.getExe pkgs.codex}";
       ocr = "${lib.getExe pkgs.open-code-review}";
     };
 
@@ -29,7 +28,6 @@ extraLib.modules.mkModule args {
       # Wrapped to launch a Nix-built browser, so it never falls back to a downloaded one
       pkgs.agent-browser
       pkgs.antigravity-cli
-      pkgs.codex
       pkgs.opencode
       pkgs.opencode2
       pkgs.open-code-review
