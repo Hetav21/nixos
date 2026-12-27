@@ -3,7 +3,7 @@
 
   # --- Flake Inputs ---
   inputs = {
-    # --- 1. Stable Group (Release 26.11 Channel & Modules) ---
+    # --- 1. Stable Group (Release Channel & Modules) ---
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
