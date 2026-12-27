@@ -29,8 +29,8 @@ system.media.sunshine.enable = true;
 ### Hyprland Virtual Monitor & On-Demand Toggle (`src/modules/home/desktop/hypr/hyprland.nix`)
 Configures the geometry for `tv_out` without creating phantom screens on boot:
 
-```ini
-monitor = tv_out, 1920x1080@120, auto-right, 1
+```lua
+hl.monitor({ output = "tv_out", mode = "1920x1080@120", position = "auto-right", scale = 1 })
 ```
 
 Provides an on-demand toggle helper (`toggle-tv-display`) mapped to the laptop display key and keyboard shortcut:
@@ -138,7 +138,7 @@ Best for movies, video playback, and reading sharp text across a large 4K TV pan
 > [!NOTE]
 > If switching to 4K on your TV, switch Hyprland's virtual monitor to 4K dynamically:
 > ```bash
-> hyprctl keyword monitor "tv_out, 3840x2160@60, auto-right, 1"
+> hyprctl eval 'hl.monitor({ output = "tv_out", mode = "3840x2160@60", position = "auto-right", scale = 1 })'
 > ```
 
 ---
@@ -171,8 +171,8 @@ If you notice stutter or micro-judder, check these TV settings:
    * **Move mouse:** Move cursor past the right edge of your laptop screen to interact with the TV.
    * **Move windows:** Drag any window to the right onto your TV, or move the active window to the TV workspace using `$mainMod + Shift + <workspace>`.
    * **Dynamic Resolution Toggle:**
-     * For 1080p 120Hz: `hyprctl keyword monitor "tv_out, 1920x1080@120, auto-right, 1"`
-     * For 4K 60Hz: `hyprctl keyword monitor "tv_out, 3840x2160@60, auto-right, 1"`
+     * For 1080p 120Hz: `hyprctl eval 'hl.monitor({ output = "tv_out", mode = "1920x1080@120", position = "auto-right", scale = 1 })'`
+     * For 4K 60Hz: `hyprctl eval 'hl.monitor({ output = "tv_out", mode = "3840x2160@60", position = "auto-right", scale = 1 })'`
 4. **End Streaming Session:**
    * Press `Fn + F9` (or `Super + Shift + V`).
    * `tv_out` is immediately removed, workspaces fold cleanly back to your laptop screen, and Sunshine service stops to conserve battery.

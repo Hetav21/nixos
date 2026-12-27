@@ -13,11 +13,9 @@ extraLib.modules.mkModule args {
 
   guiConfig = {
     # --- Hyprland Keybindings ---
-    wayland.windowManager.hyprland.settings = {
-      bind = [
-        "$mainMod, O, exec, ${lib.getExe config.programs.hyprlock.package}"
-      ];
-    };
+    wayland.windowManager.hyprland.extraConfig = ''
+      hl.bind("SUPER + O", hl.dsp.exec_cmd("${lib.getExe config.programs.hyprlock.package}"))
+    '';
 
     # --- Hyprlock Configuration ---
     programs.hyprlock = {

@@ -38,7 +38,6 @@ extraLib.modules.mkModule args {
           support32Bit = true;
         };
         pulse.enable = true;
-        jack.enable = true;
         wireplumber.enable = true;
       };
       hardware.bolt = {
@@ -51,8 +50,6 @@ extraLib.modules.mkModule args {
     hardware = {
       logitech.wireless = {
         enable = true;
-        # enableGraphical = true; # GUI device manager for Logitech wireless devices
-        enableGraphical = false;
       };
       bluetooth = {
         enable = true;

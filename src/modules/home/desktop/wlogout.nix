@@ -10,13 +10,9 @@ extraLib.modules.mkModule args {
 
   guiConfig = {
     # --- Hyprland Keybindings ---
-    wayland.windowManager.hyprland.settings = {
-      "$mainMod" = "SUPER";
-
-      bind = [
-        "$mainMod, BACKSPACE, exec, wlogout"
-      ];
-    };
+    wayland.windowManager.hyprland.extraConfig = ''
+      hl.bind("SUPER + BACKSPACE", hl.dsp.exec_cmd("wlogout"))
+    '';
 
     # --- Wlogout Configuration ---
     programs.wlogout = {
@@ -36,7 +32,7 @@ extraLib.modules.mkModule args {
         }
         {
           "label" = "logout";
-          "action" = "sleep 1; hyprctl dispatch exit";
+          "action" = "sleep 1; hyprctl dispatch 'hl.dsp.exit()'";
           "text" = "Exit";
           "keybind" = "e";
         }

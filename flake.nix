@@ -3,14 +3,14 @@
 
   # --- Flake Inputs ---
   inputs = {
-    # --- 1. Stable Group (Release 26.05 Channel & Modules) ---
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    # --- 1. Stable Group (Release 26.11 Channel & Modules) ---
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix = {
-      url = "github:danth/stylix/release-26.05";
+      url = "github:danth/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -27,7 +27,7 @@
 
     # --- 3. Apps Group (Editor & AI Tool Suites) ---
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
