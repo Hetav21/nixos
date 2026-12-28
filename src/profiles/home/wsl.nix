@@ -61,9 +61,10 @@ extraLib.modules.mkProfileModule args {
 
     # --- MCP ---
     # Drive the Windows desktop, as the Linux build would only see WSLg windows.
-    # Needs `npm install -g agent-desktop` on Windows; cmd.exe can't start in a WSL directory
+    # Needs `npm install -g agent-desktop` on Windows. cmd.exe can't start in a WSL directory and
+    # searches its current one before PATH, so start it where only admins can write
     programs.agent-mcp.commands.agent-desktop = lib.getExe (pkgs.writeShellScriptBin "agent-desktop-windows" ''
-      cd /mnt/c && exec /mnt/c/Windows/System32/cmd.exe /d /c agent-desktop "$@"
+      cd /mnt/c/Windows/System32 && exec /mnt/c/Windows/System32/cmd.exe /d /c agent-desktop "$@"
     '');
   };
 }
