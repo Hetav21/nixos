@@ -63,6 +63,7 @@ extraLib.modules.mkModule args {
       nushell = {
         enable = true;
         package = pkgs.nushell;
+        loadSessionVariables = false;
 
         settings = {
           edit_mode = "vi";
@@ -75,7 +76,6 @@ extraLib.modules.mkModule args {
         plugins = with pkgs.nushellPlugins; [
           query
           gstat
-          semver
           formats
         ];
 

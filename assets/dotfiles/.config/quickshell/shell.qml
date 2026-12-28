@@ -328,7 +328,7 @@ ShellRoot {
                     hoverEnabled: true
                     onEntered: isHovered = true
                     onExited: isHovered = false
-                    onClicked: Hyprland.dispatch("workspace " + wsId)
+                    onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + wsId + " })")
                   }
                 }
               }

@@ -11,20 +11,17 @@ extraLib.modules.mkModule args {
 
   guiConfig = {
     # --- Hyprland Keybindings ---
-    wayland.windowManager.hyprland.settings = {
-      bind = [
-        "$mainMod, D, exec, vicinae toggle"
-        "$mainMod, V, exec, vicinae vicinae://launch/clipboard/history"
-        "$mainMod, Space, exec, vicinae vicinae://launch/core/search-emojis"
-        "$mainMod, Q, exec, vicinae vicinae://launch/calculator/history"
-      ];
-    };
+    wayland.windowManager.hyprland.extraConfig = ''
+      hl.bind("SUPER + D", hl.dsp.exec_cmd("vicinae toggle"))
+      hl.bind("SUPER + V", hl.dsp.exec_cmd("vicinae vicinae://launch/clipboard/history"))
+      hl.bind("SUPER + Space", hl.dsp.exec_cmd("vicinae vicinae://launch/core/search-emojis"))
+      hl.bind("SUPER + Q", hl.dsp.exec_cmd("vicinae vicinae://launch/calculator/history"))
+    '';
 
     # --- Vicinae Application Launcher ---
     programs.vicinae = {
       enable = true;
       package = pkgs.vicinae;
-      useLayerShell = true;
 
       systemd = {
         enable = true;
@@ -45,6 +42,7 @@ extraLib.modules.mkModule args {
         };
 
         launcher_window = {
+          layer_shell.enabled = true;
           opacity = config.stylix.opacity.popups;
         };
       };

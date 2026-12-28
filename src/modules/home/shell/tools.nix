@@ -104,8 +104,11 @@ extraLib.modules.mkModule args {
 
         defaultCommand = "${lib.getExe pkgs.fd} --type f --strip-cwd-prefix --hidden --exclude .git";
 
-        fileWidgetCommand = "${lib.getExe pkgs.fd} --type f --strip-cwd-prefix --hidden --exclude .git";
-        fileWidgetOptions = [
+        # Atuin owns Ctrl-R
+        historyWidget.command = "";
+
+        fileWidget.command = "${lib.getExe pkgs.fd} --type f --strip-cwd-prefix --hidden --exclude .git";
+        fileWidget.options = [
           "--preview '${lib.getExe config.programs.bat.package} --style=numbers --color=always {}'"
           "--bind 'ctrl-/:toggle-preview'"
           "--bind 'enter:become(nvim {})'"
@@ -113,8 +116,8 @@ extraLib.modules.mkModule args {
           "--bind 'ctrl-y:accept'"
         ];
 
-        changeDirWidgetCommand = "${lib.getExe pkgs.fd} --type d --strip-cwd-prefix --hidden --exclude .git";
-        changeDirWidgetOptions = [
+        changeDirWidget.command = "${lib.getExe pkgs.fd} --type d --strip-cwd-prefix --hidden --exclude .git";
+        changeDirWidget.options = [
           "--preview '${lib.getExe pkgs.eza} --tree --color=always {} | head -200'"
           "--bind 'ctrl-/:toggle-preview'"
         ];
