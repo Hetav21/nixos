@@ -1,4 +1,8 @@
-{extraLib, ...} @ args:
+{
+  extraLib,
+  pkgs,
+  ...
+} @ args:
 extraLib.modules.mkProfileModule args {
   name = "profiles.home.desktop";
   description = "Consolidated desktop home profile";
@@ -56,5 +60,9 @@ extraLib.modules.mkProfileModule args {
     home.media = {
       mpv.enable = true;
     };
+
+    # --- Desktop Automation ---
+    # WSL hosts install the Windows build under the same command name
+    home.packages = [pkgs.agent-desktop];
   };
 }

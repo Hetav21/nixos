@@ -64,8 +64,6 @@ extraLib.modules.mkModule args {
           antigravity = true;
         };
         file = extraLib.paths.dotfile ".config/mcp/mcp.json";
-        # The WSL profile swaps in the Windows build
-        commands.agent-desktop = lib.mkDefault (lib.getExe pkgs.agent-desktop);
       };
 
       # --- Agent Skills ---
@@ -94,6 +92,9 @@ extraLib.modules.mkModule args {
           pkgs.custom.agent-sources.agent-browser
           pkgs.custom.agent-sources.vercel-skills
           pkgs.custom.agent-sources.reclaude
+
+          # Desktop automation, written here to allow --headed where it is needed
+          (pkgs.writeTextDir "agent-desktop/SKILL.md" (builtins.readFile (extraLib.paths.dotfile ".agents/skills/agent-desktop/SKILL.md")))
 
           # Emil Kowalski UI & animation skills (auto-discovered & flattened)
           pkgs.custom.agent-sources.emilkowalski-skills
