@@ -9,6 +9,10 @@ extraLib.modules.mkModule args {
   name = "system.desktop.environment";
   hasGui = false;
   cliConfig = {
+    # --- Accessibility Bus ---
+    # agent-desktop reads and drives apps over AT-SPI
+    services.gnome.at-spi2-core.enable = true;
+
     # --- Desktop Session Variables ---
     environment.sessionVariables = {
       TERMINAL = settings.terminal;
