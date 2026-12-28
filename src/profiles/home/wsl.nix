@@ -1,5 +1,6 @@
 {
   extraLib,
+  lib,
   pkgs,
   ...
 } @ args:
@@ -57,5 +58,12 @@ extraLib.modules.mkProfileModule args {
 
     # --- WSL Packages ---
     home.packages = [pkgs.custom.antigravity-wsl-shim];
+
+    # --- MCP ---
+    # Drive the Windows desktop, as the Linux build would only see WSLg windows.
+    # Needs `npm install -g agent-desktop` on Windows; cmd.exe can't start in a WSL directory
+    programs.agent-mcp.commands.agent-desktop = lib.getExe (pkgs.writeShellScriptBin "agent-desktop-windows" ''
+      cd /mnt/c && exec /mnt/c/Windows/System32/cmd.exe /d /c agent-desktop "$@"
+    '');
   };
 }
