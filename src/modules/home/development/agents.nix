@@ -64,6 +64,8 @@ extraLib.modules.mkModule args {
           antigravity = true;
         };
         file = extraLib.paths.dotfile ".config/mcp/mcp.json";
+        # The WSL profile swaps in the Windows build
+        commands.agent-desktop = lib.mkDefault (lib.getExe pkgs.agent-desktop);
       };
 
       # --- Agent Skills ---

@@ -57,5 +57,9 @@ extraLib.modules.mkProfileModule args {
 
     # --- WSL Packages ---
     home.packages = [pkgs.custom.antigravity-wsl-shim];
+
+    # --- MCP ---
+    # Drive the Windows desktop, as the Linux build would only see WSLg windows.
+    programs.agent-mcp.commands.agent-desktop = "${pkgs.custom.agent-desktop-windows}/agent-desktop.exe";
   };
 }

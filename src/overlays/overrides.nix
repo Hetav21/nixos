@@ -29,6 +29,7 @@ in {
   inherit
     (llmAgents)
     agent-browser
+    agent-desktop
     antigravity-cli
     claude-code
     coderabbit-cli
