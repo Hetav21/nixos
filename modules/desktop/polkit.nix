@@ -9,6 +9,9 @@
     # --- Polkit Rules ---
     security.polkit = {
       enable = true;
+      # pkexec refuses to run without its setuid wrapper, which NixOS no longer
+      # installs by default.
+      enablePkexecWrapper = true;
       extraConfig = ''
         polkit.addRule(function(action, subject) {
           if (
