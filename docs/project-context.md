@@ -13,7 +13,8 @@ Repository identity, component boundaries, runtime wiring, and security contract
 
 **Source of truth:** [flake.nix](../flake.nix)
 
-- `flake.nix` — Flake entry point declaring inputs, host outputs (`nixosConfigurations.<host>`), overlays, and system templates.
+- `flake.nix` — Flake entry point declaring inputs and binary caches. Outputs come from the flake-parts modules under `modules/`, which `import-tree` imports automatically.
+- `modules/flake/` — Flake-level wiring (supported systems, published outputs).
 - `src/core/` — Core system initialization (`system.nix`) and library helper functions (`lib/`).
 - `src/hosts/<hostname>/` — Per-host configuration and hardware definitions (e.g. `nixbook`, `nixwslbook`, `nixworkbook`).
 - `src/modules/` — Modular configuration components using the `extraLib.modules.mkModule` pattern:
@@ -29,6 +30,7 @@ Repository identity, component boundaries, runtime wiring, and security contract
 **Source of truth:** [flake.nix](../flake.nix) and [flake.lock](../flake.lock)
 
 - Core distribution: `nixpkgs` (stable release channel; see `flake.nix`).
+- Flake framework: `flake-parts` (flake outputs as a module system) and `import-tree` (imports every file under `modules/`).
 - System & Environment: `home-manager`, `stylix`, `sops-nix`, `nixos-wsl`, `lanzaboote`, `nix-flatpak`.
 - Agent & Tooling: `inputs.llm-agents` (binary cached agent CLIs), `inputs.nix-skills` (declarative skills & resources), `inputs.t3code` (T3 Code desktop), `vicinae-extensions`, `nixvim`.
 

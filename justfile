@@ -10,7 +10,7 @@ groups:
     @echo "  stable   : nixpkgs, home-manager, stylix"
     @echo "  unstable : nixpkgs-unstable, helium-flake, vicinae-extensions"
     @echo "  apps     : nixvim, llm-agents, t3code"
-    @echo "  system   : sops-nix, lanzaboote, nixos-wsl, nix-flatpak, nix-index-database"
+    @echo "  system   : flake-parts, import-tree, sops-nix, lanzaboote, nixos-wsl, nix-flatpak, nix-index-database"
     @echo "  manual   : nur, nix-skills (excluded from automated group updates)"
 
 # Update flake inputs by group ('stable', 'unstable', 'apps', 'system', 'all') or single input
@@ -31,12 +31,12 @@ update group="all":
             nix flake update nixvim llm-agents t3code
             ;;
         system)
-            echo "Updating system inputs (sops-nix, lanzaboote, nixos-wsl, nix-flatpak, nix-index-database)..."
-            nix flake update sops-nix lanzaboote nixos-wsl nix-flatpak nix-index-database
+            echo "Updating system inputs (flake-parts, import-tree, sops-nix, lanzaboote, nixos-wsl, nix-flatpak, nix-index-database)..."
+            nix flake update flake-parts import-tree sops-nix lanzaboote nixos-wsl nix-flatpak nix-index-database
             ;;
         all)
             echo "Updating all managed groups (stable, unstable, apps, system)..."
-            nix flake update nixpkgs home-manager stylix nixpkgs-unstable helium-flake vicinae-extensions nixvim llm-agents t3code sops-nix lanzaboote nixos-wsl nix-flatpak nix-index-database
+            nix flake update nixpkgs home-manager stylix nixpkgs-unstable helium-flake vicinae-extensions nixvim llm-agents t3code flake-parts import-tree sops-nix lanzaboote nixos-wsl nix-flatpak nix-index-database
             ;;
         *)
             echo "Updating individual input '{{group}}'..."
@@ -66,10 +66,10 @@ switch group="":
                 nh os switch -U nixvim -U llm-agents -U t3code
                 ;;
             system)
-                nh os switch -U sops-nix -U lanzaboote -U nixos-wsl -U nix-flatpak -U nix-index-database
+                nh os switch -U flake-parts -U import-tree -U sops-nix -U lanzaboote -U nixos-wsl -U nix-flatpak -U nix-index-database
                 ;;
             all)
-                nh os switch -U nixpkgs -U home-manager -U stylix -U nixpkgs-unstable -U helium-flake -U vicinae-extensions -U nixvim -U llm-agents -U t3code -U sops-nix -U lanzaboote -U nixos-wsl -U nix-flatpak -U nix-index-database
+                nh os switch -U nixpkgs -U home-manager -U stylix -U nixpkgs-unstable -U helium-flake -U vicinae-extensions -U nixvim -U llm-agents -U t3code -U flake-parts -U import-tree -U sops-nix -U lanzaboote -U nixos-wsl -U nix-flatpak -U nix-index-database
                 ;;
             *)
                 nh os switch -U "{{group}}"
@@ -95,10 +95,10 @@ test group="":
                 nh os test -U nixvim -U llm-agents -U t3code
                 ;;
             system)
-                nh os test -U sops-nix -U lanzaboote -U nixos-wsl -U nix-flatpak -U nix-index-database
+                nh os test -U flake-parts -U import-tree -U sops-nix -U lanzaboote -U nixos-wsl -U nix-flatpak -U nix-index-database
                 ;;
             all)
-                nh os test -U nixpkgs -U home-manager -U stylix -U nixpkgs-unstable -U helium-flake -U vicinae-extensions -U nixvim -U llm-agents -U t3code -U sops-nix -U lanzaboote -U nixos-wsl -U nix-flatpak -U nix-index-database
+                nh os test -U nixpkgs -U home-manager -U stylix -U nixpkgs-unstable -U helium-flake -U vicinae-extensions -U nixvim -U llm-agents -U t3code -U flake-parts -U import-tree -U sops-nix -U lanzaboote -U nixos-wsl -U nix-flatpak -U nix-index-database
                 ;;
             *)
                 nh os test -U "{{group}}"

@@ -22,7 +22,7 @@ just groups
 just update stable     # nixpkgs, home-manager, stylix
 just update unstable   # nixpkgs-unstable, helium-flake, vicinae-extensions
 just update apps       # nixvim, llm-agents, t3code
-just update system     # sops-nix, lanzaboote, nixos-wsl, nix-flatpak, nix-index-database
+just update system     # flake-parts, import-tree, sops-nix, lanzaboote, nixos-wsl, nix-flatpak, nix-index-database
 
 # Update a single input
 just update <input>    # e.g. just update t3code

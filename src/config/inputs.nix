@@ -27,6 +27,8 @@ in {
       "t3code"
     ];
     system = [
+      "flake-parts"
+      "import-tree"
       "sops-nix"
       "lanzaboote"
       "nixos-wsl"
