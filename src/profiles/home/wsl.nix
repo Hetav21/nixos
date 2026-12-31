@@ -11,7 +11,6 @@ extraLib.modules.mkProfileModule args {
     # --- System Settings & Utilities ---
     home.system = {
       packages.enable = true;
-      downloads.enable = true;
       settings.enable = true;
     };
 
@@ -22,7 +21,6 @@ extraLib.modules.mkProfileModule args {
       ssh.enable = true;
       agents.enable = true;
       misc.enable = true;
-      misc.enableGui = false;
     };
 
     # --- Shell & CLI Tools ---
@@ -31,33 +29,11 @@ extraLib.modules.mkProfileModule args {
       tmux.enable = true;
       tools.enable = true;
       newsboat.enable = true;
-      terminals.enableGui = false;
-    };
-
-    # --- Desktop Components (Disabled) ---
-    home.desktop = {
-      hyprland.enableGui = false;
-      hypridle.enableGui = false;
-      hyprlock.enableGui = false;
-      hyprpaper.enableGui = false;
-      hyprshot.enableGui = false;
-      clipboard.enableGui = false;
-      launcher.enableGui = false;
-      notification.enableGui = false;
-      wallpaper.enableGui = false;
-      panel.enableGui = false;
-      wlogout.enableGui = false;
-      theme.enableGui = false;
     };
 
     # Theming writes desktop settings to dconf by default. Without the system's
     # dconf D-Bus service, loading them aborts Home Manager activation.
     dconf.enable = false;
-
-    # --- Web Browsers (Disabled) ---
-    home.browser = {
-      helium.enableGui = false;
-    };
 
     # --- WSL Packages ---
     home.packages = [

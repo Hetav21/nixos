@@ -4,7 +4,6 @@ extraLib.modules.mkCategoryModule args {
   imports = [
     ./localsend.nix
     ./megasync.nix
-    ./ntfs.nix
     ./onedrive.nix
     ./rclone.nix
     ./syncthing.nix
@@ -12,7 +11,6 @@ extraLib.modules.mkCategoryModule args {
   hasCli = true;
   cliDescription = "Enable essential storage tools and sync services (CLI)";
   cliChildren = [
-    "ntfs"
     "rclone"
     "syncthing"
   ];

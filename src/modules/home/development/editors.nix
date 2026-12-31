@@ -11,7 +11,6 @@ extraLib.modules.mkModule args {
   guiConfig = {
     # --- Standalone GUI Editors ---
     home.packages = [
-      # pkgs.antigravity-ide # AI-assisted coding environment / IDE
       pkgs.px0
       pkgs.t3code
     ];

@@ -5,8 +5,6 @@
 }: let
   nixpkgsConfig = {
     allowUnfree = true;
-    allowBroken = false;
-    permittedInsecurePackages = [];
   };
 in {
   # --- Flake Input Update Groups ---

@@ -46,7 +46,6 @@
   # --- Profiles & State Version ---
   profiles.system.wsl.enable = true;
   system.stateVersion = lib.mkForce "24.11";
-  services.flatpak.packages = lib.mkForce [];
 
   # --- Storage & Maintenance ---
   services.fstrim.enable = true;

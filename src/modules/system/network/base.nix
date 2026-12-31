@@ -8,16 +8,10 @@ extraLib.modules.mkModule args {
   hasCli = true;
   hasGui = false;
   cliConfig = {
-    lib,
-    config,
-    ...
-  }: {
     # --- Network Configuration ---
     networking = {
-      hostName = settings.hostname;
       networkmanager.enable = true;
-      # Custom nameservers are skipped on WSL because WSL dynamically manages /etc/resolv.conf
-      nameservers = lib.mkIf (!(config.wsl.enable or false)) [
+      nameservers = [
         "1.1.1.1"
         "8.8.8.8"
       ];

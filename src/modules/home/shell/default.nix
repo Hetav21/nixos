@@ -1,8 +1,4 @@
-{
-  extraLib,
-  lib,
-  ...
-} @ args:
+{extraLib, ...} @ args:
 extraLib.modules.mkCategoryModule args {
   name = "home.shell";
   imports = [
@@ -25,8 +21,4 @@ extraLib.modules.mkCategoryModule args {
   guiChildren = [
     "terminals"
   ];
-  extraConfig = {config, ...}:
-    lib.mkIf (config.home.shell.enable or false) {
-      home.shell.enableShellIntegration = lib.mkDefault true;
-    };
 }

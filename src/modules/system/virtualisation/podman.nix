@@ -1,16 +1,7 @@
-{
-  extraLib,
-  pkgs,
-  ...
-} @ args:
+{extraLib, ...} @ args:
 extraLib.modules.mkModule args {
   name = "system.virtualisation.podman";
   cliConfig = {
-    # --- Packages ---
-    environment.systemPackages = [
-      # pkgs.podman-compose # Compose specification runner
-    ];
-
     # --- Container Runtime ---
     virtualisation = {
       containers.enable = true;

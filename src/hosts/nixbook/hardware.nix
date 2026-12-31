@@ -11,14 +11,12 @@
 
   # --- CPU / Integrated GPU ---
   drivers.intel.enable = true;
-  drivers.amdgpu.enable = false;
 
   # --- Dedicated GPU (NVIDIA Hybrid) ---
   drivers.nvidia = {
     enable = true;
     package = "stable";
     prime = {
-      sync.enable = false;
       offload = {
         enable = true;
         enableOffloadCmd = true;

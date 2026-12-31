@@ -2,7 +2,6 @@
   extraLib,
   lib,
   pkgs,
-  osConfig,
   ...
 } @ args:
 extraLib.modules.mkModule args {
@@ -11,13 +10,8 @@ extraLib.modules.mkModule args {
   hasGui = true;
 
   # --- CLI Notification Utilities ---
-  cliConfig = let
-    isWsl = osConfig.wsl.enable or false;
-  in {
-    home.packages =
-      if isWsl
-      then [pkgs.wsl-notify-send]
-      else [pkgs.libnotify];
+  cliConfig = {
+    home.packages = [pkgs.libnotify];
   };
 
   # --- Dunst Notification Daemon ---

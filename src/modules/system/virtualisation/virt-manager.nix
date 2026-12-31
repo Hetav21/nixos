@@ -11,8 +11,6 @@ extraLib.modules.mkModule args {
     # --- Packages ---
     environment.systemPackages = [
       pkgs.virt-manager
-      # pkgs.quickemu # Quickly create and run optimized QEMU virtual machines
-      # pkgs.quickgui # Virtual machine GUI frontend
     ];
 
     # --- Virtualisation & Tools ---
