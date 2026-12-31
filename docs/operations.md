@@ -24,14 +24,50 @@ Layout rules and examples: [docs/code-style.md](code-style.md#layout).
 ```
 1. Add or edit one file under modules/ for the topic
 2. Attach it to a profile, or define a feature and list it on the hosts that want it
-3. Check every host: nix flake check
+3. Add a new path to Git: git add <file>
+4. Check every host: nix flake check
 ```
+
+Gotcha: a flake in a Git checkout holds only the files Git knows. A file that is still untracked is left out without an error or a warning, so the check can pass without it. The same goes for the new path of a file moved without `git mv`. `git add -N <file>` is enough when the content should stay unstaged.
 
 To see what one host ends up with, evaluate the option on that host:
 
 ```bash
 nix eval .#nixosConfigurations.<host>.config.<option>
 ```
+
+## Add a Host
+
+A host is a directory under `modules/hosts/` whose files define `hosts.<host>`.
+
+**Source of truth:** `modules/flake/hosts.nix`, the hosts under `modules/hosts/` and the `eval-hosts` matrix in `.github/workflows/ci.yml`.
+
+```nix
+# modules/hosts/<host>/configuration.nix
+{
+  hosts.<host> = {
+    profiles = ["base" "<profile>"];
+
+    nixos = {
+      nixpkgs.hostPlatform = "<system>";
+      system.stateVersion = "<release>";
+    };
+
+    home = {
+      identities.personal.sshKey = "<private key path>";
+      home.stateVersion = "<release>";
+    };
+  };
+}
+```
+
+A host like this evaluates with the `wsl` profile. A machine with its own hardware adds its file systems and boot loader, normally the output of `nixos-generate-config` in a file the host imports itself: [code-style.md](code-style.md#files-that-are-not-modules).
+
+- `base` is not implied. It declares options that the other profiles and the host set, so a host without it fails evaluation.
+- `identities.personal.sshKey` has no default. Without it evaluation fails with "was accessed but has no value defined".
+- A host with the `desktop` profile also sets `stylix.image` in its `nixos` half. Without it evaluation fails with `cannot coerce null to a string`, which does not name the option.
+- List the host in the `eval-hosts` matrix. `nix flake check` evaluates every host either way; the matrix gives each one its own CI job.
+- `git add` the new files before checking, as above.
 
 ## Host-Local Additions
 

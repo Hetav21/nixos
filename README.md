@@ -26,7 +26,7 @@ Every file under `modules/` is a [flake-parts](https://flake.parts) module cover
 
 3. **Day-to-day commands** are `just` recipes; run `just` to list them, or see [docs/commands.md](docs/commands.md).
 
-A new machine needs its own directory under `modules/hosts/`, with the hardware configuration from `nixos-generate-config`. Secrets are decrypted with an age key that is not in the repository.
+A new machine needs its own directory under `modules/hosts/`, with the hardware configuration from `nixos-generate-config`; [docs/operations.md](docs/operations.md#add-a-host) lists what else a host has to define. Secrets are decrypted with an age key that is not in the repository.
 
 ## Contributing
 

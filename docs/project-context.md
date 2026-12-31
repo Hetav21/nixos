@@ -46,5 +46,5 @@ Repository identity, component boundaries, runtime wiring, and security contract
 
 **Source of truth:** [docs/operations.md](operations.md) and [modules/security/secrets.nix](../modules/security/secrets.nix)
 
-- **Secrets Storage:** Encrypted with SOPS (`.sops.yaml`) in `secrets/`. Decryption happens at runtime on target hosts via age keys (`~/.config/sops/age/keys.txt` or `/var/lib/sops-nix/key.txt`).
+- **Secrets Storage:** Encrypted with SOPS (`.sops.yaml`) in `secrets/`. Decryption happens at runtime on target hosts with the age key at `secrets/keys.asc` in the checkout, which Git ignores. `~/.config/sops/age/keys.txt` is a link to that file for the `sops` CLI.
 - **Human Authentication Invariant:** Authentication is strictly human-controlled. Agents must never inspect, read, copy, or print age keys or plaintext secret payloads. Whenever SSH authentication, GPG signing, GitHub push credentials, or token refresh is required, agents must stop and hand off to the human.

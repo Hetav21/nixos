@@ -2,7 +2,7 @@
 
 ## Layout
 
-Every `.nix` file under `modules/` is a [flake-parts](https://flake.parts) module, and `import-tree` imports all of them. No file lists another, so adding, moving, renaming or splitting a file needs no second edit. Each file covers one topic and adds that topic's configuration to a profile, a feature or a host.
+Every `.nix` file under `modules/` is a [flake-parts](https://flake.parts) module, and `import-tree` imports all of them. No file lists another, so adding, moving, renaming or splitting a file needs no second edit, only `git add` for a new path ([why](operations.md#add-or-move-configuration)). Each file covers one topic and adds that topic's configuration to a profile, a feature or a host.
 
 **Source of truth:** `modules/flake/layout.nix` (the vocabulary) and `modules/flake/hosts.nix` (how a host is assembled).
 
