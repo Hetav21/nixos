@@ -1,8 +1,5 @@
 {
-  profiles.desktop.nixos = {pkgs, ...}: {
-    # --- Authentication Agent ---
-    environment.systemPackages = [pkgs.hyprpolkitagent];
-
+  profiles.desktop.nixos = {
     # --- Polkit Rules ---
     security.polkit = {
       enable = true;
@@ -24,4 +21,8 @@
       '';
     };
   };
+
+  # --- Authentication Agent ---
+  # Started with the graphical session, so privileged actions can prompt
+  profiles.desktop.home.services.hyprpolkitagent.enable = true;
 }
