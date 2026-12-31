@@ -26,6 +26,8 @@
       pkgs.alsa-utils
       pkgs.pulseaudio
       pkgs.pavucontrol
+      # The media keys bound in the compositor call this
+      pkgs.playerctl
     ];
 
     # --- User Background Services ---
