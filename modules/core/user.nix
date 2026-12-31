@@ -3,7 +3,11 @@
   inherit (config.meta) username;
 in {
   profiles.base = {
-    nixos = {pkgs, ...}: {
+    nixos = {
+      config,
+      pkgs,
+      ...
+    }: {
       users.users.${username} = {
         isNormalUser = true;
         description = "Normal User";
@@ -11,6 +15,10 @@ in {
         ignoreShellProgramCheck = true;
         extraGroups = ["wheel"];
       };
+
+      # Lists the login shell in /etc/shells, under the same update-proof path
+      # the account uses. pkexec refuses to run when SHELL is not listed there.
+      environment.shells = [config.users.users.${username}.shell];
     };
 
     home = {
