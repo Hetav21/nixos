@@ -1,12 +1,11 @@
 {
   profiles.desktop.nixos = {pkgs, ...}: {
-    # --- Packages ---
-    environment.systemPackages = [
-      pkgs.thunar
-      pkgs.file-roller
-    ];
+    # --- Archive Manager ---
+    environment.systemPackages = [pkgs.file-roller];
 
-    # --- Programs ---
+    # --- File Manager ---
+    # programs.thunar installs the build that loads these plugins; listing the
+    # plain package as well would shadow it.
     programs.thunar = {
       enable = true;
       plugins = [
