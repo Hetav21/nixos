@@ -1,5 +1,11 @@
 {
-  profiles.desktop.nixos = {
+  profiles.desktop.nixos = {pkgs, ...}: {
+    # --- Authentication Agent ---
+    # The package ships a user unit but leaves starting it to the session
+    environment.systemPackages = [pkgs.hyprpolkitagent];
+    systemd.packages = [pkgs.hyprpolkitagent];
+    systemd.user.services.hyprpolkitagent.wantedBy = ["graphical-session.target"];
+
     # --- Polkit Rules ---
     security.polkit = {
       enable = true;
@@ -21,8 +27,4 @@
       '';
     };
   };
-
-  # --- Authentication Agent ---
-  # Started with the graphical session, so privileged actions can prompt
-  profiles.desktop.home.services.hyprpolkitagent.enable = true;
 }
