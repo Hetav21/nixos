@@ -11,8 +11,9 @@ Every file under `modules/` is a [flake-parts](https://flake.parts) module cover
 
 ## Installation (Quick Overview)
 
-1. **Clone the repo to `/etc/nixos`**, where the configuration expects to live
+1. **Clone the repo to `/etc/nixos`**, where the configuration expects to live. A fresh install already has files there, so move them aside first.
    ```bash
+   sudo mv /etc/nixos /etc/nixos.orig
    sudo git clone https://github.com/Hetav21/nixos.git /etc/nixos
    sudo chown -R "$USER" /etc/nixos
    cd /etc/nixos

@@ -15,7 +15,9 @@ Every `.nix` file under `modules/` is a [flake-parts](https://flake.parts) modul
 Each of the three has a `nixos` half (a NixOS module) and a `home` half (a Home Manager module for the primary user). A topic that needs both keeps them in one file.
 
 - The profiles are a fixed set declared in `layout.nix`. A misspelt profile name fails evaluation.
-- A feature exists once a file defines it. A host that lists an unknown feature fails evaluation.
+- A feature exists once a file defines it. A host that lists an unknown feature fails evaluation, and so does a host that picks no profile.
+- Gotcha: when a second file adds to an existing feature, a misspelt name defines a new feature that no host picks. Check the result on a host that picks it.
+- A feature may rely on a profile. Say so in a comment at the top of its file.
 - Picking is the switch: there are no `enable` options. To take something away from a host, move it from the profile to a feature and list that feature on the hosts that keep it.
 - Directories under `modules/` group topics for the reader and carry no meaning to Nix. Put a file where you would look for it.
 
@@ -27,7 +29,7 @@ Each of the three has a `nixos` half (a NixOS module) and a `home` half (a Home 
 
 ## Naming Conventions
 
-- Files, features and hosts use kebab-case: `virt-manager.nix`, `features.open-webui`.
+- Files, features and hosts use kebab-case: `file-manager.nix`, `features.open-webui`.
 - Option attributes use camelCase: `sshKey`, `extraConfig`.
 - Name a file after the topic it configures, not after the package that happens to provide it today.
 

@@ -40,6 +40,11 @@ update group="all":
     #!/usr/bin/env bash
     set -euo pipefail
     inputs=$({{ just_executable() }} --justfile {{ justfile() }} _inputs "{{ group }}")
+    # An empty name would make this update every input, the manual ones included
+    if [ -z "$inputs" ]; then
+        echo "Name a group or an input, or use 'just update-all'." >&2
+        exit 1
+    fi
     echo "Updating: $inputs"
     nix flake update $inputs
 

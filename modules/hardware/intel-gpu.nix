@@ -1,4 +1,4 @@
-# Intel Graphics Acceleration Module
+# Intel Graphics Acceleration
 #
 # Configures VA-API media drivers, hardware video processing runtimes,
 # and 32-bit acceleration libraries for Intel integrated graphics.

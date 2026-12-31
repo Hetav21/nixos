@@ -1,4 +1,4 @@
-# AMD Radeon GPU & ROCm Acceleration Module
+# AMD Radeon GPU & ROCm Acceleration
 #
 # Configures the amdgpu video driver and ROCm HIP runtime symlinks
 # for GPU compute and graphics acceleration.

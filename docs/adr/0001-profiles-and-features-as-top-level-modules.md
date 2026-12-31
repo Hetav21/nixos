@@ -18,5 +18,7 @@ The profile, feature and host vocabulary is declared as options of the top-level
 - There is no per-host opt-out of a profile's content. It becomes a feature when hosts start to differ.
 - List-typed options merge in file path order. Renaming a file can reorder a package list and change a derivation hash without changing the system. The few options where order matters must say so with `lib.mkBefore`, `lib.mkAfter` or `lib.mkOrder`.
 - Inside a `nixos` or `home` module, `config` is that module's configuration, so values of the top-level configuration are bound in a `let` before entering it.
-- Host-local modules can extend a host without editing a tracked file, because definitions of the same name merge.
+- A machine can carry configuration that never reaches the repository in one file of its own, because definitions of the same name merge. See "Host-Local Additions" in `docs/operations.md`.
+- Feature and host names are open sets. A host that picks no profile is rejected, which catches a misspelt host name in a file that extends a host. A misspelt feature name in a second file that extends a feature is not caught: it defines a feature nobody picks.
+- The `lib` flake output is gone with the helpers it published. Nothing in this repository used it from outside.
 - The restructure itself changed no host beyond the order of package lists and of independent Hyprland keybindings, and the path Neovim's helper prompts print for their own module.

@@ -47,7 +47,7 @@ reviews:
           Verify that:
           1. Files under modules/hosts/<host>/ only define hosts.<host> (the profiles and features it picks, hardware, facts of that machine) and do NOT define profiles or features.
           2. Shared configuration lives in the other directories under modules/ and attaches to a profile or a feature, as described in docs/code-style.md.
-          3. Avoid hardcoded user home directories (e.g. /home/hetav). Use config.home.homeDirectory, settings, or nix store paths.
+          3. Avoid hardcoded user home directories (e.g. /home/hetav). Use config.home.homeDirectory, config.meta, or nix store paths.
 
       - name: "Derivation Purity & SRI Hashes"
         mode: "warning"
@@ -94,14 +94,14 @@ reviews:
         NixOS & Home Manager Module Guidelines:
         1. Every file is a flake-parts module that attaches one topic to profiles.<profile>, features.<feature> or hosts.<host>, each with a nixos and a home half (docs/code-style.md). No enable options and no imports between module files.
         2. Ensure option declarations specify types (lib.types.*) and descriptions.
-        3. Never hardcode absolute home paths like /home/hetav — use config.home.homeDirectory or settings.
+        3. Never hardcode absolute home paths like /home/hetav — use config.home.homeDirectory or config.meta.
 
     - path: "modules/hosts/**/*.nix"
       instructions: |-
         Host Configurations:
         1. Keep host definitions declarative. Only list the profiles and features the machine picks and set what is specific to that machine (nixbook, nixwslbook, nixworkbook).
         2. Hardware settings should stay isolated in the host's hardware files.
-        3. Reject any *.local.nix file: those are host-local and must never be committed.
+        3. A host's local.nix must stay an empty module ({} plus comments): it is filled in only on that machine and must never be committed with content.
 
     - path: "pkgs/**/*.nix"
       instructions: |-
