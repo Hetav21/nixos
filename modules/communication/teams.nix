@@ -1,3 +1,4 @@
+# Needs the desktop profile, which provides Flatpak.
 {
   features.teams.nixos = {
     # --- Flatpak Applications ---

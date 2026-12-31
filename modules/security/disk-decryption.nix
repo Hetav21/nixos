@@ -1,5 +1,10 @@
-# TODO: Modernize USB keyfile decryption for systemd-initrd (Lanzaboote) when enabled.
-# When enabled on Lanzaboote hosts (`boot.initrd.systemd.enable = true`):
+# Unlocks LUKS volumes with a keyfile on a USB stick.
+#
+# Not usable as it stands: a host that picks this feature fails evaluation,
+# because `boot.initrd.postDeviceCommands` no longer has any effect.
+#
+# TODO: Modernize USB keyfile decryption for systemd-initrd (Lanzaboote).
+# With `boot.initrd.systemd.enable = true`:
 # 1. `postDeviceCommands` and `preLVM = false` fail assertions in systemd stage 1.
 # 2. Use `boot.initrd.systemd.mounts` for declarative USB mounting under `/key`.
 # 3. Explicitly specify `device = "/dev/disk/by-uuid/<uuid>"` on each LUKS entry.

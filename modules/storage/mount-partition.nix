@@ -7,7 +7,7 @@
   }: {
     options.mountPartition.uuid = lib.mkOption {
       type = lib.types.str;
-      example = "4bad9613-0a0b-4f97-9ca9-24a3c414b584";
+      example = "00000000-0000-0000-0000-000000000000";
       description = "Filesystem UUID of the partition to mount at /virt.";
     };
 

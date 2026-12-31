@@ -20,12 +20,6 @@
         else if isAmdgpuEnabled
         then pkgs.ollama-rocm
         else pkgs.ollama;
-      acceleration =
-        if isNvidiaEnabled
-        then "cuda"
-        else if isAmdgpuEnabled
-        then "rocm"
-        else null;
     };
   };
 }
