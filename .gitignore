@@ -15,6 +15,9 @@ patch
 *.key
 .env*
 
+# Host-local modules: configuration that stays on one machine (see docs/operations.md)
+*.local.nix
+
 # Ignore build outputs from performing a nix-build or `nix build` command
 result
 result-*
