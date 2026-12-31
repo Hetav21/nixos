@@ -50,14 +50,6 @@
       cp ${qmlDir}/IconValueDisplay.qml $out/IconValueDisplay.qml
     '';
   in {
-    # --- Assertions ---
-    assertions = [
-      {
-        assertion = config.stylix.enable or false;
-        message = "home.desktop.panel requires stylix to be enabled for theming";
-      }
-    ];
-
     # --- Quickshell Configuration ---
     programs.quickshell = {
       enable = true;

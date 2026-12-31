@@ -118,14 +118,8 @@
         sub-fix-timing = false;
         sub-auto = "fuzzy";
         sub-font-size = 40;
-        sub-color =
-          if config ? lib && config.lib ? stylix
-          then config.lib.stylix.colors.withHashtag.base05
-          else "#FFFFFFFF";
-        sub-border-color =
-          if config ? lib && config.lib ? stylix
-          then config.lib.stylix.colors.withHashtag.base00
-          else "#FF000000";
+        sub-color = config.lib.stylix.colors.withHashtag.base05;
+        sub-border-color = config.lib.stylix.colors.withHashtag.base00;
         sub-border-size = 2.0;
         sub-shadow-offset = 0;
         sub-spacing = 0.0;

@@ -5,7 +5,7 @@
     ...
   }: {
     # --- Shell Aliases ---
-    home.shellAliases = lib.optionalAttrs (pkgs ? wl-clipboard) {
+    home.shellAliases = {
       copy = "${lib.getExe' pkgs.wl-clipboard "wl-copy"}";
       paste = "${lib.getExe' pkgs.wl-clipboard "wl-paste"}";
     };
