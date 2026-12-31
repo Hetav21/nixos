@@ -1,6 +1,4 @@
-{config, ...}: let
-  inherit (config.meta) flakeDir;
-in {
+{
   profiles.desktop.home = {
     config,
     lib,
@@ -28,7 +26,7 @@ in {
         background = lib.mkForce [
           {
             monitor = "";
-            path = "${flakeDir}/assets/wallpapers/China.jpeg";
+            path = "${config.stylix.image}";
             blur_passes = 3;
             contrast = 0.8916;
             brightness = 0.8172;
