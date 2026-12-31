@@ -39,7 +39,7 @@
       opencode = {
         enable = true;
         package = pkgs.opencode;
-        settings = lib.importJSON (./opencode/opencode.json);
+        settings = lib.importJSON ./opencode/opencode.json;
       };
 
       # --- Claude Code ---
