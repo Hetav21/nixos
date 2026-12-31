@@ -27,11 +27,11 @@
     };
   };
 
-  unit = types.submodule {options = classes;};
+  halves = types.submodule {options = classes;};
 
   profile = description:
     mkOption {
-      type = unit;
+      type = halves;
       default = {};
       inherit description;
     };
@@ -53,7 +53,7 @@ in {
     };
 
     features = mkOption {
-      type = types.lazyAttrsOf unit;
+      type = types.lazyAttrsOf halves;
       default = {};
       description = "Opt-in configuration, such as hardware drivers and services only some hosts want.";
     };
