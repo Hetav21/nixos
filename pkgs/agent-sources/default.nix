@@ -71,7 +71,7 @@
 
   reclaudeSkill = fetchurl {
     url = "https://raw.githubusercontent.com/aiskillstore/marketplace/69951b8d76e9aeec481408ec1bec21026fa0209b/skills/brianlovin/reclaude/SKILL.md";
-    sha256 = "0lvxiyw2n63ym8vrlskrw55wbkn91rni6yy01ixj969x23sr0vjv";
+    hash = "sha256-W26Q9RA9mSR7DMB7E20Oyc7FS+F5apo3qn4YK7iPfVM=";
   };
 in {
   anthropic-skills = mkAgentResource "anthropic-skills" "Anthropic Official Skills" "https://github.com/anthropics/skills" sources.anthropic-skills;
