@@ -15,5 +15,8 @@
     };
 
     environment.systemPackages = [pkgs.hplip];
+
+    # --- Driverless Printing over USB ---
+    services.ipp-usb.enable = true;
   };
 }

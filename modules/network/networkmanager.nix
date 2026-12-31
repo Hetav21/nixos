@@ -1,7 +1,7 @@
 {config, ...}: let
   inherit (config.meta) username;
 in {
-  profiles.desktop.nixos = {
+  profiles.desktop.nixos = {pkgs, ...}: {
     # --- Network Configuration ---
     networking = {
       networkmanager.enable = true;
@@ -14,5 +14,8 @@ in {
 
     # --- User Groups ---
     users.users.${username}.extraGroups = ["networkmanager"];
+
+    # --- Tray Applet ---
+    environment.systemPackages = [pkgs.networkmanagerapplet];
   };
 }

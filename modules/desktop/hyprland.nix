@@ -213,4 +213,33 @@
       '';
     };
   };
+
+  profiles.desktop.nixos = {pkgs, ...}: {
+    # --- Wayland Session Environment ---
+    environment.sessionVariables = {
+      XDG_SESSION_TYPE = "wayland";
+      XDG_CURRENT_DESKTOP = "Hyprland";
+      XDG_SESSION_DESKTOP = "Hyprland";
+
+      NIXOS_OZONE_WL = "1";
+      GDK_BACKEND = "wayland,x11";
+      QT_QPA_PLATFORM = "wayland;xcb";
+      JAVA_AWT_WM_NONREPARENTING = "1";
+      WLR_NO_HARDWARE_CURSORS = "1";
+      MOZ_ENABLE_WAYLAND = "1";
+      ELECTRON_OZONE_PLATFORM_HINT = "wayland";
+    };
+
+    # --- Portals ---
+    xdg.portal = {
+      enable = true;
+      wlr.enable = false;
+      xdgOpenUsePortal = true;
+      extraPortals = [
+        pkgs.xdg-desktop-portal-hyprland
+        pkgs.xdg-desktop-portal-gtk
+      ];
+      config.common.default = ["hyprland"];
+    };
+  };
 }

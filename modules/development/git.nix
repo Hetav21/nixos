@@ -60,7 +60,10 @@ in {
     imports = [identityOptions];
 
     # --- Packages & Aliases ---
-    home.packages = [pkgs.custom.gitignore];
+    home.packages = [
+      pkgs.custom.gitignore
+      pkgs.lazygit
+    ];
 
     home.shellAliases = {
       gs = "git status";

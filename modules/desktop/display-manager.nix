@@ -7,12 +7,6 @@
     tuigreet = lib.getExe pkgs.tuigreet;
     hyprland = pkgs.hyprland;
   in {
-    # --- Login Management ---
-    services.logind.settings.Login = {
-      HandlePowerKey = "suspend";
-      HandleLidSwitch = "lock";
-    };
-
     # --- Greeter & Display Manager ---
     services.greetd = {
       enable = true;

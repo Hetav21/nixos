@@ -120,12 +120,10 @@
     '';
 
     # --- Dotfiles ---
-    home.file = lib.mkMerge [
-      {
-        ".config/opencode/antigravity.json".source = ./opencode/antigravity.json;
-        ".config/opencode/command".source = ./opencode/command;
-      }
-    ];
+    home.file = {
+      ".config/opencode/antigravity.json".source = ./opencode/antigravity.json;
+      ".config/opencode/command".source = ./opencode/command;
+    };
   };
 
   # --- Desktop Automation ---
@@ -133,6 +131,9 @@
   profiles.desktop.home = {pkgs, ...}: {
     home.packages = [pkgs.agent-desktop];
   };
+
+  # agent-desktop reads and drives apps over AT-SPI
+  profiles.desktop.nixos.services.gnome.at-spi2-core.enable = true;
 
   profiles.wsl.home = {pkgs, ...}: {
     home.packages = [

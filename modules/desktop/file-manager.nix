@@ -14,5 +14,8 @@
         pkgs.thunar-volman
       ];
     };
+
+    # --- Trash, Mounts & Network Locations ---
+    services.gvfs.enable = true;
   };
 }

@@ -19,5 +19,11 @@
     # --- Power Management & Diagnostics ---
     powerManagement.enable = true;
     environment.systemPackages = [pkgs.powertop];
+
+    # --- Power Key & Lid ---
+    services.logind.settings.Login = {
+      HandlePowerKey = "suspend";
+      HandleLidSwitch = "lock";
+    };
   };
 }

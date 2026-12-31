@@ -7,11 +7,8 @@
   }: {
     # --- Shell Aliases ---
     home.shellAliases = {
-      tree = "${lib.getExe pkgs.tree} -a -I .git";
       cat = "${lib.getExe config.programs.bat.package}";
       grep = "${lib.getExe pkgs.ripgrep} --color=auto";
-      ff = "${lib.getExe pkgs.fastfetch}";
-      lzd = "${lib.getExe pkgs.lazydocker}";
     };
 
     programs = {

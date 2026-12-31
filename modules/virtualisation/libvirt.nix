@@ -20,5 +20,17 @@ in {
     systemd.tmpfiles.rules = [
       "L+ /var/lib/qemu/firmware - - - - ${pkgs.qemu}/share/qemu/firmware"
     ];
+
+    # --- Virtual Machine Manager ---
+    environment.systemPackages = [
+      pkgs.virt-manager
+    ];
+
+    virtualisation.spiceUSBRedirection.enable = true;
+
+    programs = {
+      virt-manager.enable = true;
+      dconf.enable = true;
+    };
   };
 }

@@ -1,11 +1,9 @@
 {
   profiles.desktop.nixos = {pkgs, ...}: {
-    # --- Authentication & Polkit Agent ---
+    # --- Authentication Agent ---
     environment.systemPackages = [pkgs.hyprpolkitagent];
-    services.gnome.gnome-keyring.enable = true;
 
-    # --- Realtime & Polkit Rules ---
-    security.rtkit.enable = true;
+    # --- Polkit Rules ---
     security.polkit = {
       enable = true;
       extraConfig = ''

@@ -19,12 +19,6 @@ in {
       };
     };
 
-    # --- Environment Variables ---
-    environment.variables = {
-      EDITOR = "nvim";
-      VISUAL = "zeditor";
-    };
-
     # --- Nix Daemon Settings ---
     nix = {
       settings = {
@@ -53,5 +47,14 @@ in {
         dates = ["weekly"];
       };
     };
+  };
+
+  # --- Nix Language Tooling ---
+  profiles.base.home = {pkgs, ...}: {
+    home.packages = [
+      pkgs.alejandra
+      pkgs.nixd
+      pkgs.nil
+    ];
   };
 }
