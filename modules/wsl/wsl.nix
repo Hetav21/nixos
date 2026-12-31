@@ -1,6 +1,9 @@
 # WSL Platform Integration
 #
 # What a host needs in order to run under the Windows Subsystem for Linux.
+#
+# alacritty.wsl.toml beside this file is the Windows-side terminal profile that
+# opens this distribution. Nothing installs it; copy it to Windows by hand.
 {
   config,
   inputs,

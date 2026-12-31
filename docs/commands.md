@@ -12,17 +12,17 @@ Run `just` or `just --list` from `/etc/nixos` (or any sub-directory) to see all 
 
 ### Flake Input Updates by Group
 
-Inputs are classified into lifecycle groups (`stable`, `unstable`, `apps`, `system`):
+Inputs are classified into lifecycle groups (`stable`, `unstable`, `apps`, `system`). The `justfile` defines each group once; `just groups` prints the members.
 
 ```bash
 # Show defined input groups and member inputs
 just groups
 
 # Update a specific group of inputs
-just update stable     # nixpkgs, home-manager, stylix
-just update unstable   # nixpkgs-unstable, helium-flake, vicinae-extensions
-just update apps       # nixvim, llm-agents, t3code
-just update system     # flake-parts, import-tree, sops-nix, lanzaboote, nixos-wsl, nix-flatpak, nix-index-database
+just update stable
+just update unstable
+just update apps
+just update system
 
 # Update a single input
 just update <input>    # e.g. just update t3code
