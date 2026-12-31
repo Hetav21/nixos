@@ -36,6 +36,6 @@ _Avoid_: Target, machine config
 What a host does to get a profile or a feature. Picking replaces switching something on with an `enable` option.
 _Avoid_: Enable, activate
 
-**Host-local module**:
-A module that exists only in one machine's checkout and is never committed.
+**Host-local file**:
+A host's `local.nix`: committed empty, filled in only on that machine, and never committed with content.
 _Avoid_: Local patch, override file

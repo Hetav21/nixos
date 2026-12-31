@@ -35,16 +35,21 @@ nix eval .#nixosConfigurations.<host>.config.<option>
 
 ## Host-Local Additions
 
-Configuration that must stay on one machine and never reach the repository goes in its own file, so that no shared file is edited there.
+Configuration that must stay on one machine and never reach the repository goes in that host's `local.nix`, so that no shared file is edited there.
 
-**Source of truth:** `.gitignore` (the `*.local.nix` rule).
+**Source of truth:** `modules/hosts/<host>/local.nix` and the "Check host-local files are empty" step in `.github/workflows/ci.yml`.
 
-- Create `modules/hosts/<host>/<name>.local.nix` and define `hosts.<host>.nixos` and `hosts.<host>.home` in it. Definitions merge with the tracked ones, so the file only states what differs. Use `lib.mkForce` to replace a value a shared module sets.
-- Git ignores `*.local.nix`, and a flake only sees files in the Git index. Register the file once, without staging its content:
-  ```bash
-  git add --intent-to-add --force modules/hosts/<host>/<name>.local.nix
-  ```
-- Gotcha: once registered, `git add -A` and `git commit -a` would stage the file, and `git reset --hard` deletes it. Keep a copy outside the checkout. CI rejects any tracked `*.local.nix`.
+- The file is committed as an empty module. On the machine, define `hosts.<host>.nixos` and `hosts.<host>.home` in it and leave the change uncommitted. Definitions merge with the tracked ones, so the file only states what differs. Use `lib.mkForce` to replace a value a shared module sets.
+- This works because the file is tracked. A flake reads tracked files as the working tree has them, and the repository never changes this one, so `git pull` does not conflict with it. `git pull --rebase` needs `--autostash`.
+- A host that has no `local.nix` yet gets one by committing the empty file first.
+- Check the result with `nix eval .#nixosConfigurations.<host>.config.<option>`.
+
+Gotchas:
+
+- Do not hide the edit with `git update-index --skip-worktree` or `--assume-unchanged`. Nix then treats the checkout as clean and reuses its cached evaluation, so later edits to the file are ignored until the next commit or pull.
+- `git add -A`, `git add .`, `git commit -a` and the `gac` shell helper stage the file like any other change, and `git reset --hard` discards it. Keep a copy outside the checkout.
+- On a machine that never publishes, switch pushing off: `git remote set-url --push origin no-push`.
+- CI fails when a committed `local.nix` is not empty. That detects a leak after the push; it does not prevent one.
 
 ## Update Flake Input
 
