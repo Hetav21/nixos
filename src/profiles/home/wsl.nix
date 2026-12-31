@@ -50,6 +50,10 @@ extraLib.modules.mkProfileModule args {
       theme.enableGui = false;
     };
 
+    # Theming writes desktop settings to dconf by default. Without the system's
+    # dconf D-Bus service, loading them aborts Home Manager activation.
+    dconf.enable = false;
+
     # --- Web Browsers (Disabled) ---
     home.browser = {
       helium.enableGui = false;
