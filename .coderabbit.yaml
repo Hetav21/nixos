@@ -4,7 +4,7 @@ early_access: false
 
 tone_instructions: >-
   Expert NixOS and Flake reviewer: direct, technically precise, and actionable.
-  Prioritize pure evaluation, modularity (mkModule pattern), secret safety (sops-nix),
+  Prioritize pure evaluation, modularity (one topic per file under modules/), secret safety (sops-nix),
   host separation, and flake hygiene.
 
 reviews:
@@ -45,14 +45,14 @@ reviews:
         mode: "warning"
         instructions: |-
           Verify that:
-          1. Files under src/hosts/<host>/ only configure host-specific options (settings, hardware, profile enablement) and do NOT declare global system module definitions.
-          2. Shared logic lives under src/modules/ and adheres to the mkModule abstraction pattern.
-          3. Avoid hardcoded user home directories (e.g. /home/hetav). Use config.home.homeDirectory, settings, or nix store paths.
+          1. Files under modules/hosts/<host>/ only define hosts.<host> (the profiles and features it picks, hardware, facts of that machine) and do NOT define profiles or features.
+          2. Shared configuration lives in the other directories under modules/ and attaches to a profile or a feature, as described in docs/code-style.md.
+          3. Avoid hardcoded user home directories (e.g. /home/hetav). Use config.home.homeDirectory, config.meta, or nix store paths.
 
       - name: "Derivation Purity & SRI Hashes"
         mode: "warning"
         instructions: |-
-          1. Any fetcher (fetchFromGitHub, fetchurl, fetchzip) in src/pkgs/**/*.nix must use Subresource Integrity (SRI) hashes (hash = "sha256-...").
+          1. Any fetcher (fetchFromGitHub, fetchurl, fetchzip) in pkgs/**/*.nix must use Subresource Integrity (SRI) hashes (hash = "sha256-...").
           2. Standalone public packages should not live here — verify they are placed in the NUR/ repository instead as per AGENTS.md rules.
           3. Machine-specific or private agent packages must accept minimal arguments.
 
@@ -89,20 +89,21 @@ reviews:
     - "!assets/wallpapers/**"
 
   path_instructions:
-    - path: "src/modules/**/*.nix"
+    - path: "modules/**/*.nix"
       instructions: |-
         NixOS & Home Manager Module Guidelines:
-        1. Follow the standard repository mkModule pattern ({ config, lib, pkgs, ... }: ...).
-        2. Ensure option definitions specify types (lib.types.*) and sensible defaults.
-        3. Never hardcode absolute home paths like /home/hetav — use config.home.homeDirectory or settings.
+        1. Every file is a flake-parts module that attaches one topic to profiles.<profile>, features.<feature> or hosts.<host>, each with a nixos and a home half (docs/code-style.md). No enable options and no imports between module files.
+        2. Ensure option declarations specify types (lib.types.*) and descriptions.
+        3. Never hardcode absolute home paths like /home/hetav — use config.home.homeDirectory or config.meta.
 
-    - path: "src/hosts/**/*.nix"
+    - path: "modules/hosts/**/*.nix"
       instructions: |-
         Host Configurations:
-        1. Keep host definitions declarative. Only set overrides specific to that machine (nixbook, nixwslbook, nixworkbook).
-        2. Hardware settings should stay isolated in hardware.nix or config/hardware-wsl.nix.
+        1. Keep host definitions declarative. Only list the profiles and features the machine picks and set what is specific to that machine (nixbook, nixwslbook, nixworkbook).
+        2. Hardware settings should stay isolated in the host's hardware files.
+        3. A host's local.nix must stay an empty module ({} plus comments): it is filled in only on that machine and must never be committed with content.
 
-    - path: "src/pkgs/**/*.nix"
+    - path: "pkgs/**/*.nix"
       instructions: |-
         Custom Packages:
         1. Public, standalone packages belong in NUR/pkgs/, not here.

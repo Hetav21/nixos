@@ -2,7 +2,7 @@
 
 System management and daily workflows are unified via `just` (running commands in `/etc/nixos`), powered by `nh` (Nix Helper) for builds/activation and standard raw `nix` commands for evaluation and checks.
 
-**Source of truth:** `justfile`, `src/modules/system/settings.nix` (`programs.nh.flake`).
+**Source of truth:** `justfile`, `modules/core/nix.nix` (`programs.nh.flake`).
 
 ---
 
@@ -12,17 +12,17 @@ Run `just` or `just --list` from `/etc/nixos` (or any sub-directory) to see all 
 
 ### Flake Input Updates by Group
 
-Inputs are classified into lifecycle groups (`stable`, `unstable`, `apps`, `system`):
+Inputs are classified into lifecycle groups (`stable`, `unstable`, `apps`, `system`). The `justfile` defines each group once; `just groups` prints the members.
 
 ```bash
 # Show defined input groups and member inputs
 just groups
 
 # Update a specific group of inputs
-just update stable     # nixpkgs, home-manager, stylix
-just update unstable   # nixpkgs-unstable, helium-flake, vicinae-extensions
-just update apps       # nixvim, llm-agents, t3code
-just update system     # sops-nix, lanzaboote, nixos-wsl, nix-flatpak, nix-index-database
+just update stable
+just update unstable
+just update apps
+just update system
 
 # Update a single input
 just update <input>    # e.g. just update t3code
@@ -93,7 +93,7 @@ just optimise          # nh clean all --optimise
 
 ## Interactive System Management (`nh`)
 
-`nh` automatically detects the flake path via the `NH_FLAKE` / `NH_OS_FLAKE` / `FLAKE` environment variables configured in `system.nix.settings`.
+`nh` finds the flake through `programs.nh.flake` and the `NH_FLAKE` / `NH_OS_FLAKE` / `FLAKE` environment variables, all set from `meta.flakeDir`. It therefore always builds that checkout, whichever directory it is run from.
 
 ### Direct `nh` Commands
 
@@ -165,7 +165,7 @@ just switch
 
 ```bash
 # Find where an option is defined/used
-rg "home\.development" src/modules -n
+rg "programs\.git" modules -n
 
 # Search for package attribute names
 just search <pkg>

@@ -2,7 +2,7 @@
 
 Guide to using your TV as a wireless, high-refresh extended display from NixOS without requiring proprietary CUDA drivers.
 
-**Source of truth:** [`src/modules/system/media/sunshine.nix`](file:///etc/nixos/src/modules/system/media/sunshine.nix) & [`src/modules/home/desktop/hypr/hyprland.nix`](file:///etc/nixos/src/modules/home/desktop/hypr/hyprland.nix).
+**Source of truth:** [`modules/media/sunshine.nix`](../modules/media/sunshine.nix) & [`modules/desktop/hyprland.nix`](../modules/desktop/hyprland.nix).
 
 ---
 
@@ -19,14 +19,16 @@ Earlier attempts to stream at 4K/high-refresh assumed NVIDIA CUDA was required f
 
 ## 2. NixOS Configuration Summary
 
-### System Module (`src/modules/system/media/sunshine.nix`)
+### Streaming Service (`modules/media/sunshine.nix`)
 Enables the Sunshine systemd user daemon (configured with `autoStart = false` so it runs on-demand rather than consuming resources on boot), opens necessary TCP/UDP ports in the firewall, adds `cap_sys_admin` execution capabilities, and grants `uinput` permissions for remote mouse/keyboard/gamepad control:
 
+The service is an opt-in feature, so a host lists it:
+
 ```nix
-system.media.sunshine.enable = true;
+hosts.<host>.features = ["sunshine"];
 ```
 
-### Hyprland Virtual Monitor & On-Demand Toggle (`src/modules/home/desktop/hypr/hyprland.nix`)
+### Hyprland Virtual Monitor & On-Demand Toggle (`modules/desktop/hyprland.nix`)
 Configures the geometry for `tv_out` without creating phantom screens on boot:
 
 ```lua

@@ -33,7 +33,12 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     t3code.url = "github:OSSystems/t3code-nix";
 
-    # --- 4. System Group (Infrastructure, Hardware & Security Modules) ---
+    # --- 4. System Group (Flake Framework, Infrastructure, Hardware & Security Modules) ---
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+    import-tree.url = "github:denful/import-tree";
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -94,47 +99,6 @@
   };
 
   # --- Flake Outputs ---
-  outputs = {
-    self,
-    nixpkgs,
-    ...
-  } @ inputs: let
-    inherit (self) outputs;
-    inherit (nixpkgs) lib;
-
-    extraLib = import ./src/lib {inherit self lib inputs outputs;};
-
-    # Host settings
-    commonSettings = import ./src/config/common.nix;
-    nixbookSettings = extraLib.hosts.mkHostSettings commonSettings (import ./src/hosts/nixbook/settings.nix);
-    nixwslbookSettings = extraLib.hosts.mkHostSettings commonSettings (import ./src/hosts/nixwslbook/settings.nix);
-    nixworkbookSettings = extraLib.hosts.mkHostSettings commonSettings (import ./src/hosts/nixworkbook/settings.nix);
-
-    inherit (extraLib.hosts) mkSystem;
-  in {
-    lib = extraLib;
-    templates = import ./templates;
-    overlays = import ./src/overlays {
-      inherit inputs;
-      settings = commonSettings;
-    };
-
-    # --- System Configurations ---
-    nixosConfigurations = {
-      nixbook = mkSystem {
-        settings = nixbookSettings;
-        extraModules = extraLib.modules.desktop;
-      };
-
-      nixwslbook = mkSystem {
-        settings = nixwslbookSettings;
-        extraModules = extraLib.modules.wsl;
-      };
-
-      nixworkbook = mkSystem {
-        settings = nixworkbookSettings;
-        extraModules = extraLib.modules.wsl;
-      };
-    };
-  };
+  # Every file under ./modules is a flake-parts module and is imported automatically.
+  outputs = inputs: inputs.flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules);
 }

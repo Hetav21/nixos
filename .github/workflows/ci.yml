@@ -30,6 +30,20 @@ jobs:
           # CI jobs are read-only; Nix receives GitHub token separately
           persist-credentials: false
 
+      # A host's local.nix is committed empty and only filled in on that machine
+      # (docs/operations.md). This detects a leak; it cannot undo one.
+      - name: Check host-local files are empty
+        run: |
+          status=0
+          for file in modules/hosts/*/local.nix; do
+            [ -e "$file" ] || continue
+            if [ "$(grep -vE '^[[:space:]]*(#.*)?$' "$file")" != "{}" ]; then
+              echo "::error file=$file::$file must stay an empty module in the repository"
+              status=1
+            fi
+          done
+          exit "$status"
+
       # Note on evaluation: Binary caches (substituters) provide prebuilt binaries
       # during local builds or activation switches. During CI evaluation (`nix flake check`,
       # `nix eval`), Nix does not query binary caches unless Import From Derivation (IFD)

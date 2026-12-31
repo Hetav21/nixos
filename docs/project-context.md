@@ -11,24 +11,25 @@ Repository identity, component boundaries, runtime wiring, and security contract
 
 ## Repository Topography & Entry Points
 
-**Source of truth:** [flake.nix](../flake.nix)
+**Source of truth:** [flake.nix](../flake.nix) and [modules/flake/](../modules/flake)
 
-- `flake.nix` — Flake entry point declaring inputs, host outputs (`nixosConfigurations.<host>`), overlays, and system templates.
-- `src/core/` — Core system initialization (`system.nix`) and library helper functions (`lib/`).
-- `src/hosts/<hostname>/` — Per-host configuration and hardware definitions (e.g. `nixbook`, `nixwslbook`, `nixworkbook`).
-- `src/modules/` — Modular configuration components using the `extraLib.modules.mkModule` pattern:
-  - `src/modules/system/` — System-level NixOS modules (desktop, hardware, network, productivity, storage, virtualisation, etc.).
-  - `src/modules/home/` — Home Manager user modules (browser, desktop, development, media, shell, system).
-  - `src/modules/drivers/` — Hardware graphics and vendor driver modules (AMD, Intel, NVIDIA, ASUS).
-- `src/pkgs/` — Custom packages and overlays; includes agent skills & resource packages in `src/pkgs/agent-sources`.
+- `flake.nix` — Flake entry point declaring inputs and binary caches. Outputs come from the flake-parts modules under `modules/`, which `import-tree` imports automatically.
+- `modules/` — All configuration. Every file is a flake-parts module that adds one topic to a profile, a feature or a host; a topic's NixOS and Home Manager halves share a file. Layout rules: [code-style.md](code-style.md#layout).
+  - `modules/flake/` — Flake-level wiring: the profile, feature and host vocabulary, the builder that turns `hosts` into `nixosConfigurations`, shared constants, templates.
+  - `modules/hosts/<hostname>/` — What each machine picks, and the configuration true of that machine alone.
+  - `modules/nixpkgs/` — nixpkgs configuration and this flake's overlays.
+  - The remaining directories group topics by domain and carry no meaning to Nix.
+- `pkgs/` — Package definitions, published through an overlay as `pkgs.custom.<name>`; includes agent skills and resource packages in `pkgs/agent-sources`.
 - `secrets/` — SOPS-encrypted secret files managed via `sops-nix`.
-- `assets/dotfiles/` — Raw dotfile assets managed and symlinked into user environment.
+- `assets/` — Wallpapers (Git LFS) and manual helper scripts. Files a module installs live beside that module instead.
+- `templates/` — Project templates published as flake templates.
 
 ## Dependencies & Flake Inputs
 
 **Source of truth:** [flake.nix](../flake.nix) and [flake.lock](../flake.lock)
 
 - Core distribution: `nixpkgs` (stable release channel; see `flake.nix`).
+- Flake framework: `flake-parts` (flake outputs as a module system) and `import-tree` (imports every file under `modules/`).
 - System & Environment: `home-manager`, `stylix`, `sops-nix`, `nixos-wsl`, `lanzaboote`, `nix-flatpak`.
 - Agent & Tooling: `inputs.llm-agents` (binary cached agent CLIs), `inputs.nix-skills` (declarative skills & resources), `inputs.t3code` (T3 Code desktop), `vicinae-extensions`, `nixvim`.
 
@@ -43,7 +44,7 @@ Repository identity, component boundaries, runtime wiring, and security contract
 
 ## Security & Authentication Boundaries
 
-**Source of truth:** [docs/operations.md](operations.md) and [src/modules/system/secrets.nix](../src/modules/system/secrets.nix)
+**Source of truth:** [docs/operations.md](operations.md) and [modules/security/secrets.nix](../modules/security/secrets.nix)
 
-- **Secrets Storage:** Encrypted with SOPS (`.sops.yaml`) in `secrets/`. Decryption happens at runtime on target hosts via age keys (`~/.config/sops/age/keys.txt` or `/var/lib/sops-nix/key.txt`).
+- **Secrets Storage:** Encrypted with SOPS (`.sops.yaml`) in `secrets/`. Decryption happens at runtime on target hosts with the age key at `secrets/keys.asc` in the checkout, which Git ignores. `~/.config/sops/age/keys.txt` is a link to that file for the `sops` CLI.
 - **Human Authentication Invariant:** Authentication is strictly human-controlled. Agents must never inspect, read, copy, or print age keys or plaintext secret payloads. Whenever SSH authentication, GPG signing, GitHub push credentials, or token refresh is required, agents must stop and hand off to the human.

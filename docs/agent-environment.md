@@ -1,12 +1,12 @@
 # Agent Environment Configuration
 
-AI agent tooling (Claude Code, Codex, OpenCode, OpenCode 2, Antigravity) is configured in `src/modules/home/development/agents.nix` (module `home.development.agents`). Shared agent resources are managed declaratively across agent skill directories via the external [nix-skills](https://github.com/Hetav21/nix-skills) flake, imported as `inputs.nix-skills.homeManagerModules.default` in `src/modules/home/default.nix`.
+AI agent tooling (Claude Code, Codex, OpenCode, OpenCode 2, Antigravity) is configured in `modules/ai/agents.nix`. Shared agent resources are managed declaratively across agent skill directories via the external [nix-skills](https://github.com/Hetav21/nix-skills) flake, imported as `inputs.nix-skills.homeManagerModules.default` by that same module.
 
-**Source of truth:** `src/modules/home/development/agents.nix` — the single site wiring agent packages, resources, OpenCode, MCP, and Claude settings. Read it for the current entries; this doc describes the mechanism only.
+**Source of truth:** `modules/ai/agents.nix` — the single site wiring agent packages, resources, OpenCode, MCP, and Claude settings. Read it for the current entries; this doc describes the mechanism only.
 
 ## Directory Structure & Agent Targets
 
-When `programs.agent-resources` is active, skills and agent resources are synchronized across their respective agent locations:
+When `programs.agent-skills` is active, skills and agent resources are synchronized across their respective agent locations:
 
 | Path                  | Agent Target                  | Description                            |
 | --------------------- | ----------------------------- | -------------------------------------- |
@@ -22,7 +22,7 @@ Under `~/.claude/` only `skills/` is managed; MCP servers are merged into the us
 
 ## Adding Skills
 
-Skills are declared declaratively via `programs.agent-skills` in `src/modules/home/development/agents.nix`. Each entry can be a direct package (auto-discovered and flattened) or a filtered spec:
+Skills are declared declaratively via `programs.agent-skills` in `modules/ai/agents.nix`. Each entry can be a direct package (auto-discovered and flattened) or a filtered spec:
 
 ```nix
 programs.agent-skills = {
@@ -54,7 +54,7 @@ programs.agent-skills = {
 
 Workflow for a new upstream source:
 
-1. Add the source definition into `src/pkgs/agent-sources/default.nix` (using `builtins.fetchTree` with pinned commit `rev` and `narHash`).
+1. Add the source definition into `pkgs/agent-sources/default.nix` (using `builtins.fetchTree` with pinned commit `rev` and `narHash`).
 2. Wrap it using `mkAgentResource` so it is exposed as `pkgs.custom.agent-sources.<source-name>`.
 3. Reference it in `programs.agent-skills.skills` in `agents.nix` directly as a package or as a filtered source spec (`{ source, includes, excludes }`).
 
@@ -72,7 +72,7 @@ Provided by the `nix-skills` flake input:
 - **Packages**: AI agent CLIs (e.g. `claude-code`, `coderabbit-cli`, `antigravity-cli`, `t3code`) are overlaid directly onto `pkgs` via `llm-agents` and `t3code` overlays (binary-cached from `cache.numtide.com`).
 - **OpenCode**: `programs.opencode` with model settings configured in `.config/opencode/opencode.json`.
 - **MCP**: one canonical `mcp.json` is the only place MCP servers are written; `programs.agent-mcp` (nix-skills) renders it into each agent's own format and location. The format, where each agent's copy lands, and how `{env:VAR}` references are translated are documented in the [nix-skills `AGENTS.md`](https://github.com/Hetav21/nix-skills/blob/main/AGENTS.md#mcp-servers-programsagent-mcp).
-  - **Global**: `assets/dotfiles/.config/mcp/mcp.json`, passed as `programs.agent-mcp.file`. nix-skills runs `npx`/`bunx`/`uvx` commands from the Nix store, so GUI-launched agents don't depend on `PATH`.
+  - **Global**: `modules/ai/mcp/mcp.json`, passed as `programs.agent-mcp.file`. nix-skills runs `npx`/`bunx`/`uvx` commands from the Nix store, so GUI-launched agents don't depend on `PATH`.
   - **Per project**: put an `mcp.json` (same format) at the project root and run `agent-mcp sync`. It writes `.mcp.json`, `opencode.json` (`mcp` key only), `.codex/config.toml` (`mcp_servers` only) and `.agents/mcp_config.json`.
   - Gotcha: only OpenCode understands `{env:VAR}`; Claude Code gets `${VAR}` and Codex its env-forwarding keys, and a server an agent can't express is skipped for that agent with an evaluation warning. Antigravity can't send env-based headers at all.
 
@@ -80,9 +80,9 @@ Provided by the `nix-skills` flake input:
 
 Prebuilt native code gets its libraries from Nix centrally — never from a global `LD_LIBRARY_PATH`, per-project dev shells, or patched downloads.
 
-**Source of truth:** `src/modules/home/development/agents.nix` (agent packages) and `src/modules/system/nix-ld.nix` (compatibility libraries for downloaded binaries).
+**Source of truth:** `modules/ai/agents.nix` (agent packages) and `modules/core/nix-ld.nix` (compatibility libraries for downloaded binaries).
 
-- **Desktop automation CLI**: `agent-desktop` drives native apps through the OS accessibility tree. It is a CLI and not an MCP server because the server fixes `--headed` at startup, and neither setting covers everything on native Wayland windows: with it, element clicks are refused (`display_mapping`); without it, typing in web text fields is refused. The skill in `assets/dotfiles/.agents/skills/agent-desktop` tells agents which to use per command, and lets them use the real mouse and keyboard. Linux desktop hosts install the `llm-agents` build (`src/profiles/home/desktop.nix`) and use AT-SPI, enabled in `src/modules/system/desktop/environment.nix`; apps started before the switch must be restarted to appear. Hyprland gotchas: use `hyprctl` to focus, move or resize windows, and `press --app` can fail on native Wayland windows where an untargeted `press` works. WSL hosts install a wrapper of the same name that runs the Windows build over WSL interop (`src/profiles/home/wsl.nix`), because a Linux process can't see Windows windows. That build is pinned in `src/pkgs/agent-desktop-windows` and nothing is installed on Windows; flake updates don't bump it, so update its version and hash by hand. Smart App Control blocks the unsigned binary, so it must be off on Windows 11. It only works when the agent was started from the signed-in Windows user's session, not over SSH or from a Windows service.
+- **Desktop automation CLI**: `agent-desktop` drives native apps through the OS accessibility tree. It is a CLI and not an MCP server because the server fixes `--headed` at startup, and neither setting covers everything on native Wayland windows: with it, element clicks are refused (`display_mapping`); without it, typing in web text fields is refused. The skill in `modules/ai/skills/agent-desktop` tells agents which to use per command, and lets them use the real mouse and keyboard. Linux desktop hosts install the `llm-agents` build and use AT-SPI, both set for the desktop profile in `modules/ai/agents.nix`; apps started before the switch must be restarted to appear. Hyprland gotchas: use `hyprctl` to focus, move or resize windows, and `press --app` can fail on native Wayland windows where an untargeted `press` works. WSL hosts install a wrapper of the same name that runs the Windows build over WSL interop (the WSL profile in `modules/ai/agents.nix`), because a Linux process can't see Windows windows. That build is pinned in `pkgs/agent-desktop-windows` and nothing is installed on Windows; flake updates don't bump it, so update its version and hash by hand. Smart App Control blocks the unsigned binary, so it must be off on Windows 11. It only works when the agent was started from the signed-in Windows user's session, not over SSH or from a Windows service.
 - **Browser automation CLI**: `agent-browser` comes directly from `pkgs.agent-browser` (overlaid from `llm-agents`), whose package wraps it to launch its own Nix-built Chromium, so it never downloads Chrome. The wrapper forces `AGENT_BROWSER_EXECUTABLE_PATH`, so only `--executable-path` overrides it; an inherited environment value or a config-file `executablePath` is ignored.
 - **T3 Code preview browser**: T3 always runs its own pinned download from `~/.t3/tools/chrome-headless-shell/` and has no option to use a Nix-built browser, so it runs through nix-ld. The library set is the NixOS base set plus T3's required list in `nix-ld.nix`. Gotcha: `ldd` ignores nix-ld and only sees `LD_LIBRARY_PATH`, so check with `LD_LIBRARY_PATH=/run/current-system/sw/share/nix-ld/lib ldd <binary>`, then confirm by actually launching the binary.
 - **Native Node addons in MCP servers**: Nix-built Node and Bun don't use nix-ld, so an npm addon that needs a library outside its own `RUNPATH` fails with `ERR_DLOPEN_FAILED`. Fix it in the project that registers the server (e.g. pin a version without the addon) rather than adding library paths here.
