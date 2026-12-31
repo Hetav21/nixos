@@ -68,4 +68,7 @@
       };
     };
   };
+
+  # Tools that prefer a graphical editor get one where it is installed
+  profiles.desktop.nixos.environment.variables.VISUAL = "zeditor";
 }

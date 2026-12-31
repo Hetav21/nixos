@@ -2160,4 +2160,7 @@ in {
       ];
     };
   };
+
+  # Makes it the editor for every user, root included
+  profiles.base.nixos.environment.variables.EDITOR = "nvim";
 }
