@@ -132,10 +132,18 @@
   profiles.base.nixos.environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
     # Separate switches, as the blanket one would turn artifacts off on every host
     env = {
-      DISABLE_TELEMETRY = "1"; # also surveys and feature flags
       DISABLE_ERROR_REPORTING = "1";
       DISABLE_FEEDBACK_COMMAND = "1";
     };
+  };
+
+  # Merged over the settings above; the other hosts keep the claude.ai features
+  hosts.nixbook.nixos.environment.etc."claude-code/managed-settings.d/nixbook.json".text = builtins.toJSON {
+    # Also telemetry, which the other hosts keep as reading cloud sessions needs it
+    env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
+    # Would publish session output to claude.ai
+    enableArtifact = false;
+    disableClaudeAiConnectors = true;
     # Would store the session transcript on Anthropic's servers
     disableRemoteControl = true;
     syncClaudeAiSkills = false;
@@ -144,14 +152,6 @@
     deniedMcpServers = [{serverName = "claude-code-remote";}];
     # Runs scheduled agents in the cloud, where their transcripts are stored
     permissions.deny = ["RemoteTrigger"];
-  };
-
-  # Merged over the settings above; the other hosts keep artifacts and connectors
-  hosts.nixbook.nixos.environment.etc."claude-code/managed-settings.d/nixbook.json".text = builtins.toJSON {
-    env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
-    # Would publish session output to claude.ai
-    enableArtifact = false;
-    disableClaudeAiConnectors = true;
   };
 
   # --- Desktop Automation ---
