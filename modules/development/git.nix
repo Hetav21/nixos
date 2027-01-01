@@ -32,6 +32,14 @@ in {
   in {
     imports = [identityOptions];
 
+    # Git rejects an empty name, but commits with an empty email
+    assertions = [
+      {
+        assertion = (identity.name == "") == (identity.email == "");
+        message = "Set both identity.name and identity.email, or neither.";
+      }
+    ];
+
     # --- Packages & Aliases ---
     home.packages = [
       pkgs.custom.gitignore
