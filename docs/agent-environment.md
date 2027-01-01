@@ -18,7 +18,7 @@ When `programs.agent-skills` is active, skills and agent resources are synchroni
 | `~/.codex/skills/`    | OpenAI Codex (`codex`)        | Skill definitions (`<skill>/SKILL.md`) |
 | `~/.gemini/skills/`   | Antigravity (`gemini`)        | Skill definitions (`<skill>/SKILL.md`) |
 
-Under `~/.claude/` only `skills/` is managed; MCP servers are merged into the user scope of `~/.claude.json` at activation. Everything else there is Claude Code's mutable state.
+Under `~/.claude/` only `skills/` is managed; MCP servers are merged into the user scope of `~/.claude.json` at activation. Everything else there is Claude Code's mutable state. Privacy switches live outside it, in `/etc/claude-code/managed-settings.json`, which overrides user and project settings; a host adds its own in `managed-settings.d/`.
 
 ## Adding Skills
 

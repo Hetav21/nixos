@@ -126,6 +126,34 @@
     };
   };
 
+  # --- Claude Code Privacy ---
+  # Managed settings outrank every other scope and also reach Agent SDK sessions,
+  # while ~/.claude/settings.json stays writable
+  profiles.base.nixos.environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
+    # Separate switches, as the blanket one would turn artifacts off on every host
+    env = {
+      DISABLE_TELEMETRY = "1"; # also surveys and feature flags
+      DISABLE_ERROR_REPORTING = "1";
+      DISABLE_FEEDBACK_COMMAND = "1";
+    };
+    # Would store the session transcript on Anthropic's servers
+    disableRemoteControl = true;
+    syncClaudeAiSkills = false;
+    syncClaudeAiPlugins = false;
+    # Reaches the account's cloud sessions; not covered by the connectors switch
+    deniedMcpServers = [{serverName = "claude-code-remote";}];
+    # Runs scheduled agents in the cloud, where their transcripts are stored
+    permissions.deny = ["RemoteTrigger"];
+  };
+
+  # Merged over the settings above; the other hosts keep artifacts and connectors
+  hosts.nixbook.nixos.environment.etc."claude-code/managed-settings.d/nixbook.json".text = builtins.toJSON {
+    env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
+    # Would publish session output to claude.ai
+    enableArtifact = false;
+    disableClaudeAiConnectors = true;
+  };
+
   # --- Desktop Automation ---
   # WSL hosts install the Windows build under the same command name
   profiles.desktop.home = {pkgs, ...}: {
