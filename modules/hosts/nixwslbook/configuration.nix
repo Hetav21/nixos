@@ -16,11 +16,8 @@
     };
 
     home = {
-      # --- Git Identities ---
-      identities = {
-        personal.sshKey = "~/.ssh/id_personal";
-        work.sshKey = "~/.ssh/id_work";
-      };
+      # --- Git Identity ---
+      identity.sshKey = "~/.ssh/id_work";
 
       # --- State Version ---
       home.stateVersion = "25.11";

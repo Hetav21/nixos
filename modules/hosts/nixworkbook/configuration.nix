@@ -15,11 +15,14 @@
       system.stateVersion = "24.11";
     };
 
-    home = {
-      # --- Git Identities ---
-      identities = {
-        personal.sshKey = "~/.ssh/id_work";
-        work.sshKey = "~/.ssh/id_work";
+    home = {lib, ...}: {
+      # --- Git Identity ---
+      # The work name and email come from local.nix. Left empty, Git refuses to
+      # commit instead of using the personal identity.
+      identity = {
+        name = lib.mkDefault "";
+        email = lib.mkDefault "";
+        sshKey = "~/.ssh/id_work";
       };
 
       # --- State Version ---
