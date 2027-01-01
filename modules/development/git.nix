@@ -1,50 +1,23 @@
 let
-  # Who commits, and with which SSH key. Hosts fill in the keys, and may add a
-  # second identity for repositories under ~/work/.
+  # Who commits, and with which SSH key. One identity per host, used everywhere.
   identityOptions = {lib, ...}: let
     inherit (lib) mkOption types;
   in {
-    options.identities = {
-      personal = {
-        name = mkOption {
-          type = types.str;
-          default = "Hetav21";
-          description = "Name on commits.";
-        };
-        email = mkOption {
-          type = types.str;
-          default = "shahhetav2106@gmail.com";
-          description = "Email on commits.";
-        };
-        sshKey = mkOption {
-          type = types.str;
-          example = "~/.ssh/id_personal";
-          description = "Private key Git connects with.";
-        };
+    options.identity = {
+      name = mkOption {
+        type = types.str;
+        default = "Hetav21";
+        description = "Name on commits.";
       };
-
-      work = mkOption {
-        type = types.nullOr (types.submodule {
-          options = {
-            name = mkOption {
-              type = types.str;
-              default = "";
-              description = "Name on commits under ~/work/.";
-            };
-            email = mkOption {
-              type = types.str;
-              default = "";
-              description = "Email on commits under ~/work/.";
-            };
-            sshKey = mkOption {
-              type = types.str;
-              default = "";
-              description = "Private key Git connects with under ~/work/. Empty keeps the personal key.";
-            };
-          };
-        });
-        default = null;
-        description = "Identity for repositories under ~/work/. Null gives them the personal identity.";
+      email = mkOption {
+        type = types.str;
+        default = "shahhetav2106@gmail.com";
+        description = "Email on commits.";
+      };
+      sshKey = mkOption {
+        type = types.str;
+        example = "~/.ssh/id_personal";
+        description = "Private key Git connects with.";
       };
     };
   };
@@ -55,9 +28,17 @@ in {
     pkgs,
     ...
   }: let
-    inherit (config.identities) personal work;
+    inherit (config) identity;
   in {
     imports = [identityOptions];
+
+    # Git rejects an empty name, but commits with an empty email
+    assertions = [
+      {
+        assertion = (identity.name == "") == (identity.email == "");
+        message = "Set both identity.name and identity.email, or neither.";
+      }
+    ];
 
     # --- Packages & Aliases ---
     home.packages = [
@@ -121,34 +102,19 @@ in {
         package = pkgs.gitFull;
         settings = {
           user = {
-            inherit (personal) name email;
+            inherit (identity) name email;
           };
         };
         lfs.enable = true;
         lfs.package = pkgs.git-lfs;
-        includes =
-          [
-            # Base config (always included)
-            {path = "${./git/config}";}
-            # Default: use personal SSH key for all repos
-            {
-              contents.core.sshCommand = "ssh -i ${personal.sshKey} -o IdentitiesOnly=yes";
-            }
-          ]
-          # Work directory: use the work identity and SSH key, on hosts that declare one
-          ++ lib.optionals (work != null) [
-            {
-              condition = "gitdir:~/work/";
-              contents =
-                {
-                  user.name = work.name;
-                  user.email = work.email;
-                }
-                // lib.optionalAttrs (work.sshKey != "") {
-                  core.sshCommand = "ssh -i ${work.sshKey} -o IdentitiesOnly=yes";
-                };
-            }
-          ];
+        includes = [
+          # Base config (always included)
+          {path = "${./git/config}";}
+          # Use the host's SSH key for all repos
+          {
+            contents.core.sshCommand = "ssh -i ${identity.sshKey} -o IdentitiesOnly=yes";
+          }
+        ];
       };
 
       # --- Jujutsu VCS ---
@@ -157,7 +123,7 @@ in {
         package = pkgs.jujutsu;
         settings = {
           user = {
-            inherit (personal) name email;
+            inherit (identity) name email;
           };
         };
       };

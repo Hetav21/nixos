@@ -54,7 +54,7 @@ A host is a directory under `modules/hosts/` whose files define `hosts.<host>`.
     };
 
     home = {
-      identities.personal.sshKey = "<private key path>";
+      identity.sshKey = "<private key path>";
       home.stateVersion = "<release>";
     };
   };
@@ -64,7 +64,7 @@ A host is a directory under `modules/hosts/` whose files define `hosts.<host>`.
 A host like this evaluates with the `wsl` profile. A machine with its own hardware adds its file systems and boot loader, normally the output of `nixos-generate-config` in a file the host imports itself: [code-style.md](code-style.md#files-that-are-not-modules).
 
 - `base` is not implied. It declares options that the other profiles and the host set, so a host without it fails evaluation.
-- `identities.personal.sshKey` has no default. Without it evaluation fails with "was accessed but has no value defined".
+- `identity.sshKey` has no default. Without it evaluation fails with "was accessed but has no value defined".
 - A host with the `desktop` profile also sets `stylix.image` in its `nixos` half. Without it evaluation fails with `cannot coerce null to a string`, which does not name the option.
 - List the host in the `eval-hosts` matrix. `nix flake check` evaluates every host either way; the matrix gives each one its own CI job.
 - `git add` the new files before checking, as above.

@@ -76,7 +76,7 @@
 
     home = {
       # --- Git Identity ---
-      identities.personal.sshKey = "~/.ssh/id_personal";
+      identity.sshKey = "~/.ssh/id_personal";
 
       # --- State Version ---
       home.stateVersion = "25.11";

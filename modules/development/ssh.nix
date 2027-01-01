@@ -7,8 +7,8 @@
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
-      # Note: github.com-personal/work aliases removed - Git now uses
-      # directory-based SSH key selection via core.sshCommand in git includes
+      # Note: github.com-personal/work aliases removed - Git selects the host's
+      # SSH key via core.sshCommand in git includes
       settings = {
         "*" = {
           forwardAgent = false;
