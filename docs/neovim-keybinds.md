@@ -298,7 +298,7 @@ Managed by `sidekick.nvim`.
 | `<leader>as` | Normal | Select AI CLI tool from interactive picker | `sidekick.cli` |
 | `<leader>ac` | Normal | Toggle Claude Code CLI directly | `sidekick.cli` |
 | `<leader>ao` | Normal | Toggle OpenCode CLI directly | `sidekick.cli` |
-| `<leader>ag` | Normal | Toggle Antigravity (`agy`) CLI directly | `sidekick.cli` |
+| `<leader>ag` | Normal | Toggle Antigravity (`agy`) CLI directly (only with the `antigravity` feature) | `sidekick.cli` |
 | `<leader>ap` | Normal | Open interactive AI prompt library | `sidekick.cli` |
 | `<leader>ak` | Normal | Ask AI about Neovim config & keybinds (interactive input) | `sidekick.cli` / custom |
 | `<leader>af` | Normal | Send current file to active AI CLI (keep editor focus) | `sidekick.cli` |

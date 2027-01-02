@@ -2,6 +2,7 @@
   hosts.nixbook = {
     profiles = ["base" "desktop"];
     features = [
+      "antigravity"
       "asus"
       "intel-gpu"
       "nvidia"

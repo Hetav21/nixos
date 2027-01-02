@@ -11,21 +11,18 @@
 
     home.shellAliases = {
       oc = "${lib.getExe pkgs.opencode}";
-      oc2 = "${lib.getExe pkgs.opencode2}";
-      ag = "${lib.getExe pkgs.antigravity-cli}";
+      oc2 = "${lib.getExe pkgs.opencode}";
+      opencode2 = "${lib.getExe pkgs.opencode}";
       cc = "${lib.getExe pkgs.claude-code}";
       ocr = "${lib.getExe pkgs.open-code-review}";
     };
 
     # --- Packages & Environment ---
-    # Codex and Antigravity stay plain packages: their Home Manager modules would make
-    # ~/.codex/config.toml and ~/.gemini/config/mcp_config.json read-only, so agent-mcp merges into them instead
+    # Codex stays a plain package: its Home Manager module would make
+    # ~/.codex/config.toml read-only, so agent-mcp merges into it instead
     home.packages = [
       # Wrapped to launch a Nix-built browser, so it never falls back to a downloaded one
       pkgs.agent-browser
-      pkgs.antigravity-cli
-      pkgs.opencode
-      pkgs.opencode2
       pkgs.open-code-review
     ];
 
@@ -49,7 +46,7 @@
       };
 
       # --- Shared MCP Servers ---
-      # One canonical mcp.json rendered for Claude Code, OpenCode, Codex and Antigravity;
+      # One canonical mcp.json rendered for every agent a target is on for;
       # projects get the same via `agent-mcp sync`
       agent-mcp = {
         enable = true;
@@ -57,7 +54,6 @@
           claude = true;
           opencode = true;
           codex = true;
-          antigravity = true;
         };
         file = ./mcp/mcp.json;
       };
@@ -69,7 +65,6 @@
           agents = true;
           claude = true;
           codex = true;
-          gemini = true;
         };
         skills = [
           # Anthropic reference skills
@@ -111,18 +106,22 @@
         ];
       };
     };
+  };
 
-    # --- Activation Hooks ---
-    # Fix for opencode-google-antigravity-auth plugin: symlink @opencode-ai/plugin from config to cache
-    home.activation.linkOpencodePlugin = lib.hm.dag.entryAfter ["writeBoundary"] ''
-      $DRY_RUN_CMD mkdir -p ~/.cache/opencode/node_modules/@opencode-ai
-      $DRY_RUN_CMD ln -sf ~/.config/opencode/node_modules/@opencode-ai/plugin ~/.cache/opencode/node_modules/@opencode-ai/plugin
-    '';
+  # --- Antigravity ---
+  # The package stays plain and agent-mcp merges into ~/.gemini/config/mcp_config.json,
+  # which its Home Manager module would make read-only
+  features.antigravity.home = {
+    lib,
+    pkgs,
+    ...
+  }: {
+    home.shellAliases.ag = "${lib.getExe pkgs.antigravity-cli}";
+    home.packages = [pkgs.antigravity-cli];
 
-    # --- Dotfiles ---
-    home.file = {
-      ".config/opencode/antigravity.json".source = ./opencode/antigravity.json;
-      ".config/opencode/command".source = ./opencode/command;
+    programs = {
+      agent-mcp.targets.antigravity = true;
+      agent-skills.targets.gemini = true;
     };
   };
 
@@ -165,7 +164,6 @@
 
   profiles.wsl.home = {pkgs, ...}: {
     home.packages = [
-      pkgs.custom.antigravity-wsl-shim
       # Drives the Windows desktop, as the Linux build would only see WSLg windows
       pkgs.custom.agent-desktop-windows
     ];
