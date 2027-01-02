@@ -162,6 +162,8 @@
           package = pkgs.nix-direnv;
         };
         silent = true;
+        # Any .envrc under ~/.worktrees loads without `direnv allow`.
+        config.whitelist.prefix = ["${config.home.homeDirectory}/.worktrees"];
       };
     };
   };
