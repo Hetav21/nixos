@@ -98,6 +98,15 @@ in {
 
     # --- Storage & Maintenance ---
     services.fstrim.enable = true;
+    # systemd counts WSL as a container, where the packaged units refuse to run.
+    # Their command also misses the Linux disk when fstab lists only Windows
+    # drives, so trim / by name. Mounting it with discard does not free everything.
+    systemd.timers.fstrim.unitConfig.ConditionVirtualization = "";
+    systemd.services.fstrim = {
+      unitConfig.ConditionVirtualization = "";
+      # The empty entry clears the packaged command
+      serviceConfig.ExecStart = ["" "${lib.getExe' pkgs.util-linux "fstrim"} --verbose /"];
+    };
     systemd.tmpfiles.rules = [
       "e /tmp - - - 10d"
     ];
