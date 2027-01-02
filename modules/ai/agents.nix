@@ -10,8 +10,8 @@
     stylix.targets.opencode.enable = false;
 
     home.shellAliases = {
-      oc = "${lib.getExe pkgs.opencode2}";
-      oc2 = "${lib.getExe pkgs.opencode2}";
+      oc = "${lib.getExe pkgs.opencode}";
+      oc2 = "${lib.getExe pkgs.opencode}";
       cc = "${lib.getExe pkgs.claude-code}";
       ocr = "${lib.getExe pkgs.open-code-review}";
     };
@@ -22,10 +22,10 @@
     home.packages = [
       # Wrapped to launch a Nix-built browser, so it never falls back to a downloaded one
       pkgs.agent-browser
-      # Upstream's own command name, which editors and other tools start; the package only ships `opencode2`
-      (pkgs.runCommandLocal "opencode-command" {} ''
+      # Second name for the same program, which scripts and services outside this repository start
+      (pkgs.runCommandLocal "opencode2-command" {} ''
         mkdir -p $out/bin
-        ln -s ${lib.getExe pkgs.opencode2} $out/bin/opencode
+        ln -s ${lib.getExe pkgs.opencode} $out/bin/opencode2
       '')
       pkgs.open-code-review
     ];
@@ -39,7 +39,7 @@
       # --- OpenCode & MCP ---
       opencode = {
         enable = true;
-        package = pkgs.opencode2;
+        package = pkgs.opencode;
         settings = lib.importJSON ./opencode/opencode.json;
       };
 

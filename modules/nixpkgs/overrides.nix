@@ -35,6 +35,7 @@
       antigravity-cli
       claude-code
       coderabbit-cli
+      opencode
       opencode2
       ;
 
