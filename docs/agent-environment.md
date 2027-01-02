@@ -16,7 +16,7 @@ When `programs.agent-skills` is active, skills and agent resources are synchroni
 | `~/.agents/hooks/`    | OpenCode / Universal (`agents`) | Hooks configuration                    |
 | `~/.claude/skills/`   | Claude Code (`claude`)        | Skill definitions (`<skill>/SKILL.md`) |
 | `~/.codex/skills/`    | OpenAI Codex (`codex`)        | Skill definitions (`<skill>/SKILL.md`) |
-| `~/.gemini/skills/`   | Antigravity (`gemini`)        | Skill definitions (`<skill>/SKILL.md`) |
+| `~/.gemini/skills/`   | Antigravity (`gemini`), with its feature | Skill definitions (`<skill>/SKILL.md`) |
 
 Under `~/.claude/` only `skills/` is managed; MCP servers are merged into the user scope of `~/.claude.json` at activation. Everything else there is Claude Code's mutable state. Privacy switches live outside it, in `/etc/claude-code/managed-settings.json`, which overrides user and project settings; a host adds its own in `managed-settings.d/`.
 
@@ -70,6 +70,7 @@ Provided by the `nix-skills` flake input:
 ## Other Managed Pieces (`agents.nix`)
 
 - **Packages**: AI agent CLIs (e.g. `claude-code`, `coderabbit-cli`, `antigravity-cli`, `t3code`) are overlaid directly onto `pkgs` via `llm-agents` and `t3code` overlays (binary-cached from `cache.numtide.com`).
+- **Antigravity**: everything for it is the `antigravity` feature: the CLI (`agy`), the `ag` alias, the Neovim sidekick, and the nix-skills targets for its skills (`gemini`) and MCP servers (`antigravity`). A host that does not list the feature gets none of it, and dropping the feature from a host removes the MCP servers it had merged at the next switch.
 - **OpenCode**: `programs.opencode` with model settings configured in `.config/opencode/opencode.json`.
 - **MCP**: one canonical `mcp.json` is the only place MCP servers are written; `programs.agent-mcp` (nix-skills) renders it into each agent's own format and location. The format, where each agent's copy lands, and how `{env:VAR}` references are translated are documented in the [nix-skills `AGENTS.md`](https://github.com/Hetav21/nix-skills/blob/main/AGENTS.md#mcp-servers-programsagent-mcp).
   - **Global**: `modules/ai/mcp/mcp.json`, passed as `programs.agent-mcp.file`. nix-skills runs `npx`/`bunx`/`uvx` commands from the Nix store, so GUI-launched agents don't depend on `PATH`.

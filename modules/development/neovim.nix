@@ -1163,10 +1163,6 @@ in {
               tools = {
                 opencode = {};
                 claude = {};
-                agy = {
-                  cmd = ["agy"];
-                  is_proc = "\\<agy\\>";
-                };
               };
               context = {
                 keybinds.__raw = ''
@@ -2099,11 +2095,6 @@ in {
           options.desc = "Toggle OpenCode CLI";
         }
         {
-          key = "<leader>ag";
-          action.__raw = ''function() require("sidekick.cli").toggle({ name = "agy", focus = true }) end'';
-          options.desc = "Toggle Antigravity (agy) CLI";
-        }
-        {
           key = "<leader>ap";
           action.__raw = ''function() require("sidekick.cli").prompt() end'';
           options.desc = "Sidekick Prompt Library";
@@ -2159,6 +2150,21 @@ in {
         }
       ];
     };
+  };
+
+  # --- Antigravity Sidekick ---
+  features.antigravity.home.programs.nixvim = {
+    plugins.sidekick.settings.cli.tools.agy = {
+      cmd = ["agy"];
+      is_proc = "\\<agy\\>";
+    };
+    keymaps = [
+      {
+        key = "<leader>ag";
+        action.__raw = ''function() require("sidekick.cli").toggle({ name = "agy", focus = true }) end'';
+        options.desc = "Toggle Antigravity (agy) CLI";
+      }
+    ];
   };
 
   # Makes it the editor for every user, root included

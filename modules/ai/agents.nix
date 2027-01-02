@@ -12,18 +12,16 @@
     home.shellAliases = {
       oc = "${lib.getExe pkgs.opencode}";
       oc2 = "${lib.getExe pkgs.opencode2}";
-      ag = "${lib.getExe pkgs.antigravity-cli}";
       cc = "${lib.getExe pkgs.claude-code}";
       ocr = "${lib.getExe pkgs.open-code-review}";
     };
 
     # --- Packages & Environment ---
-    # Codex and Antigravity stay plain packages: their Home Manager modules would make
-    # ~/.codex/config.toml and ~/.gemini/config/mcp_config.json read-only, so agent-mcp merges into them instead
+    # Codex stays a plain package: its Home Manager module would make
+    # ~/.codex/config.toml read-only, so agent-mcp merges into it instead
     home.packages = [
       # Wrapped to launch a Nix-built browser, so it never falls back to a downloaded one
       pkgs.agent-browser
-      pkgs.antigravity-cli
       pkgs.opencode
       pkgs.opencode2
       pkgs.open-code-review
@@ -49,7 +47,7 @@
       };
 
       # --- Shared MCP Servers ---
-      # One canonical mcp.json rendered for Claude Code, OpenCode, Codex and Antigravity;
+      # One canonical mcp.json rendered for every agent a target is on for;
       # projects get the same via `agent-mcp sync`
       agent-mcp = {
         enable = true;
@@ -57,7 +55,6 @@
           claude = true;
           opencode = true;
           codex = true;
-          antigravity = true;
         };
         file = ./mcp/mcp.json;
       };
@@ -69,7 +66,6 @@
           agents = true;
           claude = true;
           codex = true;
-          gemini = true;
         };
         skills = [
           # Anthropic reference skills
@@ -126,6 +122,23 @@
     };
   };
 
+  # --- Antigravity ---
+  # The package stays plain and agent-mcp merges into ~/.gemini/config/mcp_config.json,
+  # which its Home Manager module would make read-only
+  features.antigravity.home = {
+    lib,
+    pkgs,
+    ...
+  }: {
+    home.shellAliases.ag = "${lib.getExe pkgs.antigravity-cli}";
+    home.packages = [pkgs.antigravity-cli];
+
+    programs = {
+      agent-mcp.targets.antigravity = true;
+      agent-skills.targets.gemini = true;
+    };
+  };
+
   # --- Claude Code Privacy ---
   # Managed settings outrank every other scope and also reach Agent SDK sessions,
   # while ~/.claude/settings.json stays writable
@@ -165,7 +178,6 @@
 
   profiles.wsl.home = {pkgs, ...}: {
     home.packages = [
-      pkgs.custom.antigravity-wsl-shim
       # Drives the Windows desktop, as the Linux build would only see WSLg windows
       pkgs.custom.agent-desktop-windows
     ];
