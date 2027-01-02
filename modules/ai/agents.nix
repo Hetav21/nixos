@@ -110,9 +110,6 @@
         ];
       };
     };
-
-    # --- Dotfiles ---
-    home.file.".config/opencode/command".source = ./opencode/command;
   };
 
   # --- Antigravity ---
