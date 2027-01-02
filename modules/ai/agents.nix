@@ -10,7 +10,7 @@
     stylix.targets.opencode.enable = false;
 
     home.shellAliases = {
-      oc = "${lib.getExe pkgs.opencode}";
+      oc = "${lib.getExe pkgs.opencode2}";
       oc2 = "${lib.getExe pkgs.opencode2}";
       cc = "${lib.getExe pkgs.claude-code}";
       ocr = "${lib.getExe pkgs.open-code-review}";
@@ -22,8 +22,11 @@
     home.packages = [
       # Wrapped to launch a Nix-built browser, so it never falls back to a downloaded one
       pkgs.agent-browser
-      pkgs.opencode
-      pkgs.opencode2
+      # Upstream's own command name, which editors and other tools start; the package only ships `opencode2`
+      (pkgs.runCommandLocal "opencode-command" {} ''
+        mkdir -p $out/bin
+        ln -s ${lib.getExe pkgs.opencode2} $out/bin/opencode
+      '')
       pkgs.open-code-review
     ];
 
@@ -36,7 +39,7 @@
       # --- OpenCode & MCP ---
       opencode = {
         enable = true;
-        package = pkgs.opencode;
+        package = pkgs.opencode2;
         settings = lib.importJSON ./opencode/opencode.json;
       };
 
@@ -108,18 +111,8 @@
       };
     };
 
-    # --- Activation Hooks ---
-    # Fix for opencode-google-antigravity-auth plugin: symlink @opencode-ai/plugin from config to cache
-    home.activation.linkOpencodePlugin = lib.hm.dag.entryAfter ["writeBoundary"] ''
-      $DRY_RUN_CMD mkdir -p ~/.cache/opencode/node_modules/@opencode-ai
-      $DRY_RUN_CMD ln -sf ~/.config/opencode/node_modules/@opencode-ai/plugin ~/.cache/opencode/node_modules/@opencode-ai/plugin
-    '';
-
     # --- Dotfiles ---
-    home.file = {
-      ".config/opencode/antigravity.json".source = ./opencode/antigravity.json;
-      ".config/opencode/command".source = ./opencode/command;
-    };
+    home.file.".config/opencode/command".source = ./opencode/command;
   };
 
   # --- Antigravity ---

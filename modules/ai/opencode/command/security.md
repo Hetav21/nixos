@@ -1,7 +1,6 @@
 ---
 description: "Comprehensive security audit for any codebase"
 argument-hint: "[scope: full|secrets|patterns|deps|config]"
-agent: "Sisyphus"
 ---
 
 # Security Audit Command

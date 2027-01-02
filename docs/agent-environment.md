@@ -1,6 +1,6 @@
 # Agent Environment Configuration
 
-AI agent tooling (Claude Code, Codex, OpenCode, OpenCode 2, Antigravity) is configured in `modules/ai/agents.nix`. Shared agent resources are managed declaratively across agent skill directories via the external [nix-skills](https://github.com/Hetav21/nix-skills) flake, imported as `inputs.nix-skills.homeManagerModules.default` by that same module.
+AI agent tooling (Claude Code, Codex, OpenCode, Antigravity) is configured in `modules/ai/agents.nix`. Shared agent resources are managed declaratively across agent skill directories via the external [nix-skills](https://github.com/Hetav21/nix-skills) flake, imported as `inputs.nix-skills.homeManagerModules.default` by that same module.
 
 **Source of truth:** `modules/ai/agents.nix` — the single site wiring agent packages, resources, OpenCode, MCP, and Claude settings. Read it for the current entries; this doc describes the mechanism only.
 
@@ -71,7 +71,10 @@ Provided by the `nix-skills` flake input:
 
 - **Packages**: AI agent CLIs (e.g. `claude-code`, `coderabbit-cli`, `antigravity-cli`, `t3code`) are overlaid directly onto `pkgs` via `llm-agents` and `t3code` overlays (binary-cached from `cache.numtide.com`).
 - **Antigravity**: everything for it is the `antigravity` feature: the CLI (`agy`), the `ag` alias, the Neovim sidekick, and the nix-skills targets for its skills (`gemini`) and MCP servers (`antigravity`). A host that does not list the feature gets none of it, and dropping the feature from a host removes the MCP servers it had merged at the next switch.
-- **OpenCode**: `programs.opencode` with model settings configured in `.config/opencode/opencode.json`.
+- **OpenCode**: OpenCode 2 only, installed by `programs.opencode` with model settings configured in `.config/opencode/opencode.json`.
+  - Commands: the package ships `opencode2`, and `opencode` is a link to it. `pkgs.opencode` is not overlaid, so it is the nixpkgs release's own, usually older, build; use `pkgs.opencode2`.
+  - Config format: `opencode.json` and the MCP servers rendered into it use the version 1 key names (`agent`, `small_model`, `autoupdate`), which OpenCode 2 converts when it loads them. Terminal settings belong in `programs.opencode.cli`; OpenCode 2 ignores `programs.opencode.tui`.
+  - Check what it loaded with `opencode2 debug config --standalone`.
 - **MCP**: one canonical `mcp.json` is the only place MCP servers are written; `programs.agent-mcp` (nix-skills) renders it into each agent's own format and location. The format, where each agent's copy lands, and how `{env:VAR}` references are translated are documented in the [nix-skills `AGENTS.md`](https://github.com/Hetav21/nix-skills/blob/main/AGENTS.md#mcp-servers-programsagent-mcp).
   - **Global**: `modules/ai/mcp/mcp.json`, passed as `programs.agent-mcp.file`. nix-skills runs `npx`/`bunx`/`uvx` commands from the Nix store, so GUI-launched agents don't depend on `PATH`.
   - **Per project**: put an `mcp.json` (same format) at the project root and run `agent-mcp sync`. It writes `.mcp.json`, `opencode.json` (`mcp` key only), `.codex/config.toml` (`mcp_servers` only) and `.agents/mcp_config.json`.
